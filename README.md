@@ -1,5 +1,29 @@
 # ProjetoGPS_equipeAzul
 
+##PROBLEMA REAL: 
+
+Vamos construir um Tutor socrático via API do GEMINI para dar dicas em resoluções de exercícios de programação com 95% de precisão, até a última semana de aula do semestre letivo, reduzindo a sobrecarga de professores.
+
+##PÚBLICO E CANAL:
+Estudantes de disciplinas de programação via TELEGRAM
+
+##COMPORTAMENTO DA IA:
+Dar dicas sobre o erro da resolução do exercício
+
+
+##Divisão de papéis
+
+PM/ Scrum Master: HUGO VICENTE
+
+BACKEND & IA: Victor e Hugo
+
+FRONTEND / BOT: Evelyze e Hugo
+
+QA & DevOps: Victor, Hugo e Evelyze
+
+
+
+
 
 
 ## Getting started
