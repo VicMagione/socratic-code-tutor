@@ -3,9 +3,9 @@
 Tabela de Integrantes e Papéis: 
 | Nome Completo | Usuário GitLab | E-mail | Papel Principal na Equipe | 
 | :— | :— | :— | :— | 
-| Evelyze Pinheiro dos Reis | @evelyze | evelyzepinheiro@gmail.com | Dev Frontend/Bot & CI/CD | 
+| Evelyze Pinheiro dos Reis | @evelyze | evelyzepinheiro@gmail.com | Dev Frontend/Bot  | 
 | Pedro Cláudio Jácome | @pejacome | pedro@claudiojacome.com.br | Product Owner & Engenharia de Prompt | 
-| Hugo| @usuario3 | aluno3@cefetmg.br | PM/ Scrum Master |
+| Hugo| @usuario3 | aluno3@cefetmg.br | PM/ Scrum Master & CI/CD |
 | Victor Gabriel Magione Soares | @vicmagione | victormagione@gmail.com | Dev Backend & IA|
 
 Stack Tecnológica Escolhida: Linguagem (Python), Framework (FastAPI, Streamlit, etc.), Interface (Bot Telegram) e Provedor de LLM (Gemini).ProjetoGPS_equipeAzul Teste
