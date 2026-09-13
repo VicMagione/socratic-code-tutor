@@ -1,7 +1,128 @@
 """ MVP mínimo de conexão funcionial com a API de IA"""
 
-Não basta planejar no papel; a equipe deve comprovar a viabilidade técnica inicial (mitigação do Cone da Incerteza):
+#!/usr/bin/env python3
+"""
+Spike: Conexão e teste inicial com a API da LLM
+-------------------------------------------------
+Objetivo: comprovar viabilidade técnica mínima — carregar uma chave de API
+via variável de ambiente, enviar um prompt de teste e imprimir a resposta.
 
-Issue Dedicada: Criar uma issue: “Spike: Conexão e teste inicial com a API da LLM”.
-Código Funcional: Um script mínimo no repositório (ex: test_api.py ou módulo equivalente) que carrega uma chave via variável de ambiente, envia um prompt de teste para a API (Gemini, OpenAI, Groq, etc.) e imprime a resposta no terminal.
-Fluxo via Merge Request: O código do spike deve ser enviado via branch (ex: feature/api-spike) e integrado à branch principal através de um Merge Request aprovado por outro colega de time.
+Uso:
+    export LLM_PROVIDER=openai        # ou: gemini | groq
+    export OPENAI_API_KEY=sk-...      # (ou GEMINI_API_KEY / GROQ_API_KEY)
+    python test_api.py "Explique o que é um MVP em uma frase."
+
+Se nenhum prompt for passado como argumento, um prompt padrão é usado.
+"""
+
+import os
+import sys
+
+
+DEFAULT_PROMPT = "Diga 'olá, conexão funcionando!' e explique em uma frase o que é um spike técnico."
+
+
+def get_prompt() -> str:
+    if len(sys.argv) > 1:
+        return " ".join(sys.argv[1:])
+    return DEFAULT_PROMPT
+
+"""
+def call_openai(prompt: str) -> str:
+    from openai import OpenAI
+
+    api_key = os.environ.get("OPENAI_API_KEY")
+    if not api_key:
+        raise EnvironmentError("Variável de ambiente OPENAI_API_KEY não definida.")
+
+    client = OpenAI(api_key=api_key)
+    response = client.chat.completions.create(
+        model=os.environ.get("OPENAI_MODEL", "gpt-4o-mini"),
+        messages=[{"role": "user", "content": prompt}],
+    )
+    return response.choices[0].message.content
+"""
+
+
+
+def call_gemini(prompt: str) -> str:
+    from google import genai
+
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        raise EnvironmentError("Variável de ambiente GEMINI_API_KEY não definida.")
+
+    client = genai.Client(api_key=api_key)
+    response = client.models.generate_content(
+        model=os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"),
+        contents=prompt,
+    )
+    return response.text
+
+"""
+def call_groq(prompt: str) -> str:
+    from groq import Groq
+
+    api_key = os.environ.get("GROQ_API_KEY")
+    if not api_key:
+        raise EnvironmentError("Variável de ambiente GROQ_API_KEY não definida.")
+
+    client = Groq(api_key=api_key)
+    response = client.chat.completions.create(
+        model=os.environ.get("GROQ_MODEL", "llama-3.1-8b-instant"),
+        messages=[{"role": "user", "content": prompt}],
+    )
+    return response.choices[0].message.content
+
+"""
+
+
+PROVIDERS = {
+    #"openai": call_openai,
+    "gemini": call_gemini,
+    #"groq": call_groq,
+}
+
+
+def main() -> int:
+    provider = os.environ.get("LLM_PROVIDER", "").lower().strip()
+
+    if provider not in PROVIDERS:
+        print(
+            "Erro: defina a variável de ambiente LLM_PROVIDER com um dos valores: "
+            f"{', '.join(PROVIDERS.keys())}",
+            file=sys.stderr,
+        )
+        return 1
+
+    prompt = get_prompt()
+    print(f"[Spike] Provider selecionado: {provider}")
+    print(f"[Spike] Prompt enviado: {prompt}\n")
+
+    try:
+        resposta = PROVIDERS[provider](prompt)
+    except EnvironmentError as e:
+        print(f"Erro de configuração: {e}", file=sys.stderr)
+        return 1
+    except ImportError as e:
+        print(
+            f"Erro: dependência não instalada para o provider '{provider}'. "
+            f"Rode 'pip install -r requirements.txt'. Detalhe: {e}",
+            file=sys.stderr,
+        )
+        return 1
+    except Exception as e:
+        print(f"Erro ao chamar a API do provider '{provider}': {e}", file=sys.stderr)
+        return 1
+
+    print("=" * 50)
+    print("RESPOSTA DA LLM:")
+    print("=" * 50)
+    print(resposta)
+    print("=" * 50)
+    print("[Spike] Conexão validada com sucesso.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
