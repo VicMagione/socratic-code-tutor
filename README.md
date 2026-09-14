@@ -11,12 +11,12 @@ Tabela de Integrantes e Papéis:
 | Victor Gabriel Magione Soares | @vicmagione | victormagione@gmail.com | Dev Frontend/Bot  |
 
 Stack Tecnológica Escolhida: Linguagem (Python), Framework (N/A), Interface (Bot Telegram) e Provedor de LLM (Ollama).
-Stack Tecnológica Escolhida: Linguagem (Python), Framework (N/A), Interface (Bot Telegram) e Provedor de LLM (Ollama).
+
 
 ## PROBLEMA REAL: 
 
 Vamos construir um Tutor socrático via Ollama para dar dicas em resoluções de exercícios de programação com 95% de precisão, até a última semana de aula do semestre letivo, reduzindo a sobrecarga de professores.
-Vamos construir um Tutor socrático via Ollama para dar dicas em resoluções de exercícios de programação com 95% de precisão, até a última semana de aula do semestre letivo, reduzindo a sobrecarga de professores.
+
 
 ## PÚBLICO E CANAL:
 
