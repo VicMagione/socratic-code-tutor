@@ -1,12 +1,13 @@
 # Nome do Projeto & Logotipo/Identidade: WokMentor
 
 Tabela de Integrantes e Papéis: 
+
 | Nome Completo | Usuário GitLab | E-mail | Papel Principal na Equipe | 
-| :— | :— | :— | :— | 
+| :- | :- | :- | :- | 
 | Evelyze Pinheiro dos Reis | @evelyze | evelyzepinheiro@gmail.com | Product Owner & Engenharia de Prompt  | 
 | Pedro Cláudio Jácome | @pejacome | pedro@claudiojacome.com.br | Dev Backend & IA | 
-| Hugo Vicente Coelho de Carvalho | @hugo.vicente | hugovicente2208@gmail.com | PM/ Scrum Master & CI/CD |
-| Victor Gabriel Magione Soares | @vicmagione | victormagione@gmail.com | Dev Frontend/Bot|
+| Hugo Vicente Coelho de Carvalho | @hugo.vicente | hugovicente2208@gmail.com| PM/ Scrum Master & CI/CD |
+| Victor Gabriel Magione Soares | @vicmagione | victormagione@gmail.com | Dev Frontend/Bot  |
 
 Stack Tecnológica Escolhida: Linguagem (Python), Framework (Bottle), Interface (Bot Telegram) e Provedor de LLM (Ollama)=
 
