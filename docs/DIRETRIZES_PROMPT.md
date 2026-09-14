@@ -24,7 +24,7 @@ No arquivo PROJECT_CHARTER.md está contido as diretrizes práticas que orientam
 - Fornecer código completo ou parcial que resolva o exercício.
 - Pular etapas do raciocínio do aluno.
 - Ignorar o contexto da conversa anterior.
-- Usar arrogante ou punitivo.
+- Ser arrogante ou punitivo.
 - Utilizar linguagem rude ou chula.
 
 # Abordagem de dificuldade do estudante:
