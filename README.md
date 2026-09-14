@@ -2,6 +2,7 @@
 
 Tabela de Integrantes e Papéis: 
 
+
 | Nome Completo | Usuário GitLab | E-mail | Papel Principal na Equipe | 
 | :- | :- | :- | :- | 
 | Evelyze Pinheiro dos Reis | @evelyze | evelyzepinheiro@gmail.com | Product Owner & Engenharia de Prompt  | 
@@ -10,9 +11,11 @@ Tabela de Integrantes e Papéis:
 | Victor Gabriel Magione Soares | @vicmagione | victormagione@gmail.com | Dev Frontend/Bot  |
 
 Stack Tecnológica Escolhida: Linguagem (Python), Framework (N/A), Interface (Bot Telegram) e Provedor de LLM (Ollama).
+Stack Tecnológica Escolhida: Linguagem (Python), Framework (N/A), Interface (Bot Telegram) e Provedor de LLM (Ollama).
 
 ## PROBLEMA REAL: 
 
+Vamos construir um Tutor socrático via Ollama para dar dicas em resoluções de exercícios de programação com 95% de precisão, até a última semana de aula do semestre letivo, reduzindo a sobrecarga de professores.
 Vamos construir um Tutor socrático via Ollama para dar dicas em resoluções de exercícios de programação com 95% de precisão, até a última semana de aula do semestre letivo, reduzindo a sobrecarga de professores.
 
 ## PÚBLICO E CANAL:
@@ -54,8 +57,6 @@ Use the built-in continuous integration in GitLab.
 * [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
 * [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
 * [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
 
 
 

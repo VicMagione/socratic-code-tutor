@@ -22,13 +22,13 @@ Transparência pedagógica: O aluno sempre sabe que está sendo guiado, não "re
 
 ## Objetivos SMART: 
 
-Construir um Tutor Socrático via API do Gemini, capaz de fornecer dicas (não soluções) em exercícios de programação com 95% de precisão nas dicas geradas, disponível até a última semana de aula do semestre letivo, com o objetivo de reduzir a sobrecarga dos professores.
+Construir um Tutor Socrático via API do Ollama, capaz de fornecer dicas (não soluções) em exercícios de programação com 95% de precisão nas dicas geradas, disponível até a última semana de aula do semestre letivo, com o objetivo de reduzir a sobrecarga dos professores.
 
 
 ## Fronteiras do Escopo:
 DENTRO do escopo (compromisso da equipe até o fim do semestre):
 
-Integração funcional com a API do Gemini para geração de dicas socráticas.
+Integração funcional com a API do Ollama para geração de dicas socráticas.
 Cobertura de exercícios de lógica elementar (variáveis, condicionais, laços, funções) até estruturas de grafos, conforme declarado na ideologia.
 Mecanismo de dicas escalonadas (múltiplos níveis, sem entrega de código-solução).
 Suporte a pelo menos uma linguagem de programação principal (Python é o candidato mais provável para fins didáticos).
@@ -52,7 +52,7 @@ O produto for entregue dentro do Anti-Escopo definido — ou seja, sem features 
 
 RISCOS INICIAIS:
 
-Dependência da API Gemini (custo, rate limits, mudanças de política/preço):	Monitorar uso desde cedo; ter fallback de prompt/modelo definido
+Dependência da API Ollama (custo, rate limits, mudanças de política/preço):	Monitorar uso desde cedo; ter fallback de prompt/modelo definido
 Assistente "vazar" a resposta pronta (falha na postura socrática): Testes de prompt engineering dedicados + revisão pedagógica antes de cada release
 Scope creep (pedidos de novas linguagens/features):	Escopo documentado nesta seção, revisado a cada sprint/reunião
 Atraso em tarefas do Caminho Crítico (ex.: integração com API, definição de exercícios-piloto): atraso direto no Milestone final;	Monitoramento próximo das tarefas críticas, comunicação antecipada de riscos

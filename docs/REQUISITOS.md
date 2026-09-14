@@ -2,7 +2,7 @@
 
 ## 1. Introdução
 
-Este documento especifica os Requisitos Funcionais (RF) e Requisitos Não Funcionais (RNF) do **WokMentor**, tutor socrático via API do Gemini para apoio a estudantes de disciplinas de programação, integrado ao Telegram. Os requisitos aqui listados derivam diretamente do Termo de Abertura do Projeto (`PROJECT_CHARTER.md`), da Ideologia do Chatbot (`DIRETRIZES_PROMPT.md`) e da Estrutura Analítica do Projeto (`EAP.md`), garantindo rastreabilidade entre o escopo definido e o que será construído e testado.
+Este documento especifica os Requisitos Funcionais (RF) e Requisitos Não Funcionais (RNF) do **WokMentor**, tutor socrático via API do Ollama para apoio a estudantes de disciplinas de programação, integrado ao Telegram. Os requisitos aqui listados derivam diretamente do Termo de Abertura do Projeto (`PROJECT_CHARTER.md`), da Ideologia do Chatbot (`DIRETRIZES_PROMPT.md`) e da Estrutura Analítica do Projeto (`EAP.md`), garantindo rastreabilidade entre o escopo definido e o que será construído e testado.
 
 **Convenção de prioridade:** Alta (indispensável para o MVP / meta SMART do projeto), Média (necessária para uma boa experiência, mas não bloqueante), Baixa (desejável, pode ficar para uma iteração futura).
 
@@ -19,7 +19,7 @@ Este documento especifica os Requisitos Funcionais (RF) e Requisitos Não Funcio
 | RF07 | O sistema deve adaptar a profundidade e o vocabulário da dica ao tópico do exercício, cobrindo desde lógica elementar (variáveis, condicionais, laços, funções) até estruturas mais avançadas (ex.: grafos, complexidade de algoritmos). | Alta | 1.2 |
 | RF08 | O sistema deve manter o contexto da conversa dentro de uma mesma sessão de dúvida, permitindo um diálogo investigativo com múltiplas trocas de mensagens sobre o mesmo problema. | Alta | 1.2 |
 | RF09 | O sistema deve informar de forma transparente ao aluno, no início da interação, que atua como tutor socrático e não fornecerá respostas diretas (transparência pedagógica). | Média | 1.2 |
-| RF10 | O sistema deve integrar-se com a API do Gemini para geração das respostas e dicas pedagógicas. | Alta | 1.3 |
+| RF10 | O sistema deve integrar-se com a API do Ollama para geração das respostas e dicas pedagógicas. | Alta | 1.3 |
 | RF11 | O sistema deve tratar falhas de comunicação com a API do LLM (timeout, limite de requisições, indisponibilidade) e informar o aluno de maneira amigável quando não for possível responder no momento. | Alta | 1.3 |
 | RF12 | O sistema deve oferecer comandos básicos de utilização no Telegram (ex.: `/start`, `/help`) explicando o funcionamento do tutor. | Média | 1.1 |
 | RF13 | O sistema deve oferecer um comando para encerrar ou reiniciar a sessão de dúvida atual (ex.: `/novo` ou `/reset`), permitindo ao aluno iniciar um novo atendimento do zero. | Média | 1.1 |
@@ -39,7 +39,7 @@ Este documento especifica os Requisitos Funcionais (RF) e Requisitos Não Funcio
 | RNF06 | Confiabilidade / Testabilidade | O sistema deve possuir testes automatizados (unitários) para os módulos críticos — parsing da entrada do aluno, integração com a API do LLM e lógica de escalonamento de dicas — executados a cada Merge Request. | Alta | 1.4 |
 | RNF07 | Processo / CI-CD | O pipeline de CI/CD deve impedir o merge de código para a branch principal (`main`/`master`) caso os testes automatizados ou o lint falhem. | Alta | 1.4 |
 | RNF08 | Arquitetura / Modularidade | O sistema deve ser organizado em camadas desacopladas — interface (Telegram), core lógico/engenharia de prompt e integração com o LLM — de modo que cada camada possa ser testada e evoluída de forma independente. | Alta | 1.1 / 1.2 / 1.3 |
-| RNF09 | Robustez | O sistema deve tratar adequadamente limites de taxa (rate limits) e erros de política da API do Gemini, evitando bloqueios abruptos e informando o aluno quando o limite for atingido. | Alta | 1.3 |
+| RNF09 | Robustez | O sistema deve tratar adequadamente limites de taxa (rate limits) e erros de política da API do Ollama, evitando bloqueios abruptos e informando o aluno quando o limite for atingido. | Alta | 1.3 |
 | RNF10 | Privacidade | Os logs de uso e de erro não devem armazenar dados pessoais desnecessários do aluno (ex.: sem persistir credenciais ou identificadores sensíveis além do necessário para o funcionamento e a avaliação do tutor). | Média | 1.4 |
 | RNF11 | Processo / Versionamento | Todo código e documentação do projeto devem estar versionados em repositório Git (GitLab), com Merge Requests revisados por ao menos um outro integrante da equipe antes do merge. | Alta | 1.4 |
 | RNF12 | Usabilidade | A interação via Telegram deve ser fluida em dispositivos móveis, já que este é o canal principal de acesso dos alunos. | Média | 1.1 |
