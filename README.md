@@ -3,44 +3,33 @@
 Tabela de Integrantes e Papéis: 
 | Nome Completo | Usuário GitLab | E-mail | Papel Principal na Equipe | 
 | :— | :— | :— | :— | 
-| Evelyze Pinheiro dos Reis | @evelyze | evelyzepinheiro@gmail.com | Dev Frontend/Bot  | 
-| Pedro Cláudio Jácome | @pejacome | pedro@claudiojacome.com.br | Product Owner & Engenharia de Prompt | 
-| Hugo| @usuario3 | aluno3@cefetmg.br | PM/ Scrum Master & CI/CD |
-| Victor Gabriel Magione Soares | @vicmagione | victormagione@gmail.com | Dev Backend & IA|
+| Evelyze Pinheiro dos Reis | @evelyze | evelyzepinheiro@gmail.com | Dev Frontend/Bot | 
+| Pedro Cláudio Jácome | @pejacome | pedro@claudiojacome.com.br | Dev Backend & IA | 
+| Hugo | @usuario3 | aluno3@cefetmg.br | PM/ Scrum Master & CI/CD |
+| Victor Gabriel Magione Soares | @vicmagione | victormagione@gmail.com | Product Owner & Engenharia de Prompt |
 
-Stack Tecnológica Escolhida: Linguagem (Python), Framework (FastAPI, Streamlit, etc.), Interface (Bot Telegram) e Provedor de LLM (Gemini).ProjetoGPS_equipeAzul Teste
+Stack Tecnológica Escolhida: Linguagem (Python), Framework (N/A), Interface (Bot Telegram) e Provedor de LLM (Ollama).
 
 ## PROBLEMA REAL: 
 
-Vamos construir um Tutor socrático via API do GEMINI para dar dicas em resoluções de exercícios de programação com 95% de precisão, até a última semana de aula do semestre letivo, reduzindo a sobrecarga de professores.
+Vamos construir um Tutor socrático via Ollama para dar dicas em resoluções de exercícios de programação com 95% de precisão, até a última semana de aula do semestre letivo, reduzindo a sobrecarga de professores.
 
 ## PÚBLICO E CANAL:
 
-Estudantes de disciplinas de programação via TELEGRAM
+Público: Estudantes de disciplinas de programação 
+Canal: TELEGRAM
 
 ## COMPORTAMENTO DA IA:
 
 Dar dicas sobre o erro da resolução do exercício
 
+## Para executar!
 
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://git.juninho.com.br/evelyze/projetogps_equipeazul.git
-git branch -M master
-git push -uf origin master
-```
+* instale [uv](https://docs.astral.sh/uv/getting-started/installation/)  e [Ollama](https://docs.ollama.com/quickstart) 
+* clone o repositório
+* entre no diretório do projeto e execute `uv sync`
+* com o serviço ollama rodando, execute `ollama pull gemma3:270m`
+* é só isso! para executar o teste de API use `uv run api-spark`
 
 ## Integrate with your tools
 
