@@ -18,13 +18,14 @@ Vamos construir um Tutor socrático via Ollama para dar dicas em resoluções de
 ## PÚBLICO E CANAL:
 
 Público: Estudantes de disciplinas de programação 
+
 Canal: TELEGRAM
 
 ## COMPORTAMENTO DA IA:
 
 Dar dicas sobre o erro da resolução do exercício
 
-## Para executar!
+## Para executar:
 
 * instale [uv](https://docs.astral.sh/uv/getting-started/installation/)  e [Ollama](https://docs.ollama.com/quickstart) 
 * clone o repositório
