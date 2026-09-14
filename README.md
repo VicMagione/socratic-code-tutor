@@ -3,7 +3,7 @@
 Tabela de Integrantes e Papéis: 
 
 | Nome Completo | Usuário GitLab | E-mail | Papel Principal na Equipe | 
-| :— | :— | :— | :— | 
+| :—- | :—- | :—- | :—- | 
 | Evelyze Pinheiro dos Reis | @evelyze | evelyzepinheiro@gmail.com | Dev Frontend/Bot | 
 | Pedro Cláudio Jácome | @pejacome | pedro@claudiojacome.com.br | Dev Backend & IA | 
 | Hugo | @usuario3 | aluno3@cefetmg.br | PM/ Scrum Master & CI/CD |
