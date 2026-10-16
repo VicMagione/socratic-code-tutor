@@ -1,4 +1,4 @@
-No arquivo PROJECT_CHARTER.md está contido as diretrizes práticas que orientam o comportamento do chatbot nas interações com o aluno.
+No arquivo Diretrizes_prompt.md está contido as diretrizes práticas que orientam o comportamento do chatbot nas interações com o aluno.
 
 # Os objetivos principais são:
 
