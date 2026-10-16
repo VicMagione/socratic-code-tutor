@@ -2,29 +2,33 @@
 
 Tabela de Integrantes e Papéis: 
 
+
 | Nome Completo | Usuário GitLab | E-mail | Papel Principal na Equipe | 
 | :- | :- | :- | :- | 
-| Evelyze Pinheiro dos Reis | @evelyze | evelyzepinheiro@gmail.com | Product Owner & Engenharia de Prompt | 
+| Evelyze Pinheiro dos Reis | @evelyze | evelyzepinheiro@gmail.com | Product Owner & Engenharia de Prompt  | 
 | Pedro Cláudio Jácome | @pejacome | pedro@claudiojacome.com.br | Dev Backend & IA | 
 | Hugo Vicente Coelho de Carvalho | @hugovicente | hugovicente2208@gmail.com | PM/ Scrum Master & CI/CD |
-| Victor Gabriel Magione Soares | @vicmagione | victormagione@gmail.com | Dev Frontend/Bot |
+| Victor Gabriel Magione Soares | @vicmagione | victormagione@gmail.com | Product Owner & Engenharia de Prompt |
 
 Stack Tecnológica Escolhida: Linguagem (Python), Framework (N/A), Interface (Bot Telegram) e Provedor de LLM (Ollama).
+
 
 ## PROBLEMA REAL: 
 
 Vamos construir um Tutor socrático via Ollama para dar dicas em resoluções de exercícios de programação com 95% de precisão, até a última semana de aula do semestre letivo, reduzindo a sobrecarga de professores.
 
+
 ## PÚBLICO E CANAL:
 
 Público: Estudantes de disciplinas de programação 
+
 Canal: TELEGRAM
 
 ## COMPORTAMENTO DA IA:
 
 Dar dicas sobre o erro da resolução do exercício
 
-## Para executar!
+## Para executar:
 
 * instale [uv](https://docs.astral.sh/uv/getting-started/installation/)  e [Ollama](https://docs.ollama.com/quickstart) 
 * clone o repositório
