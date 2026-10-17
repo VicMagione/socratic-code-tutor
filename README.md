@@ -30,21 +30,102 @@ Dar dicas sobre o erro da resolução do exercício
 
 ## Para executar:
 
-* instale [uv](https://docs.astral.sh/uv/getting-started/installation/)  e [Ollama](https://docs.ollama.com/quickstart) 
-* clone o repositório
-* entre no diretório do projeto e execute `uv sync`
-* com o serviço ollama rodando, execute `ollama pull gemma3:270m`
-* é só isso! para executar o teste de API use `uv run api-spark`
+### 1. Preparar o ambiente (uma vez)
+
+1. Instale o [uv](https://docs.astral.sh/uv/getting-started/installation/) e o [Ollama](https://docs.ollama.com/quickstart).
+2. Clone o repositório e entre na pasta do projeto:
+   ```sh
+   git clone https://git.juninho.com.br/cefet-gps-2026/gps-projetos-integradores/projetogps_equipeazul.git
+   cd projetogps_equipeazul
+   ```
+3. Instale as dependências (o uv baixa o Python 3.14 sozinho, se precisar):
+   ```sh
+   uv sync
+   ```
+4. Baixe o modelo usado pelo engine:
+   ```sh
+   ollama pull gemma3:270m
+   ```
+
+### 2. Deixar o Ollama rodando
+
+O engine conversa com o Ollama em `http://localhost:11434`. Se o Ollama não abriu sozinho (ícone na bandeja do sistema), rode em um terminal separado e deixe aberto:
+
+```sh
+ollama serve
+```
+
+### 3. Rodar o bot do Telegram (app + engine)
+
+1. No Telegram, fale com o [@BotFather](https://t.me/BotFather), envie `/newbot` e copie o token que ele devolver.
+2. Defina o token no terminal (nunca coloque o token no código nem faça commit dele):
+   * PowerShell (Windows):
+     ```powershell
+     $env:TELEGRAM_BOT_TOKEN = "seu_token_aqui"
+     ```
+   * Bash (Linux/macOS/Git Bash):
+     ```sh
+     export TELEGRAM_BOT_TOKEN="seu_token_aqui"
+     ```
+3. Inicie o bot:
+   ```sh
+   uv run wokmentor
+   ```
+4. Quando aparecer `WokMentor iniciado. Aguardando mensagens...`, abra o seu bot no Telegram e mande `/start`. Para parar, use `Ctrl+C`.
+
+Comandos do bot: `/start`, `/help`, `/novo` e `/reset` (reiniciam a dúvida atual). Qualquer outra mensagem vira uma pergunta para o tutor.
+
+### 4. Testar só o engine (sem Telegram)
+
+O engine não tem interface própria; para conversar com ele direto pelo terminal (com o Ollama rodando):
+
+```sh
+uv run python -c "from bot import engine; print(engine.gerar_dica(1, 'Meu while não termina, o que pode ser?'))"
+```
+
+As sessões ficam só na memória, então cada comando acima começa uma conversa nova (nível de dica 1). Para ver o escalonamento de nível, faça várias chamadas no mesmo processo:
+
+```sh
+uv run python -c "from bot import engine; [print(f'--- dica {i}:', engine.gerar_dica(1, 'Ainda não entendi por que meu while não termina.')) for i in range(1, 5)]"
+```
+
+### Configuração opcional do engine
+
+Variáveis de ambiente lidas por `src/bot/engine.py` (defina do mesmo jeito que o `TELEGRAM_BOT_TOKEN`):
+
+| Variável | Padrão | Para que serve |
+| :- | :- | :- |
+| `OLLAMA_MODEL` | `gemma3:270m` | modelo do Ollama (precisa ter feito `ollama pull` dele) |
+| `OLLAMA_HOST` | `http://localhost:11434` | endereço do Ollama |
+| `OLLAMA_TIMEOUT` | `120` | tempo máximo de espera da resposta, em segundos |
+| `JAILBREAK_LOG` | `jailbreak_log.jsonl` | arquivo onde as tentativas de jailbreak são registradas |
+
+### Testes e outros comandos
+
+* Testes unitários do engine (não precisam do Ollama nem do Telegram):
+  ```sh
+  uv run pytest
+  ```
+* Bateria de diálogo T1–T7 contra o Ollama (ver `docs/CASOS_DE_TESTE_PROMPT.md`):
+  ```sh
+  uv run python src/tests/test_dialogo.py --model gemma3:270m
+  ```
+* Spike de conexão com a LLM: `uv run api-spark`
   * para testar com o Gemini: `uv sync --extra gemini`, defina `LLM_PROVIDER=gemini` e `GEMINI_API_KEY`
-* para rodar o bot do Telegram: defina `TELEGRAM_BOT_TOKEN` (pegar no @BotFather) e execute `uv run wokmentor`
-* para rodar os testes: `uv run pytest`
+
+### Problemas comuns
+
+* `Defina a variável de ambiente TELEGRAM_BOT_TOKEN`: o token não foi definido **neste** terminal (ele vale só para o terminal onde foi definido).
+* Bot responde "Estou com dificuldade para pensar na resposta agora": o Ollama não está rodando ou o modelo não foi baixado. Veja a mensagem de erro no terminal do bot.
 
 ### Estrutura do código
 
 * `src/bot/app.py` — interface com o Telegram (EAP 1.1)
 * `src/bot/engine.py` — core lógico / engenharia de prompt (EAP 1.2), independente do Telegram
 * `src/api_spark/` — spike de conexão com a LLM (Ollama por padrão, Gemini opcional)
-* `src/tests/` — testes unitários do core
+* `src/prompts/system_prompt.py` — system prompt do Professor Agente (fonte única, usado pelo engine)
+* `src/tests/test_engine.py` — testes unitários do engine
+* `src/tests/test_dialogo.py` — bateria de diálogo T1–T7 contra o Ollama
 
 ## Integrate with your tools
 
