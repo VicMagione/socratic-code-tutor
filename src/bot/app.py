@@ -13,8 +13,12 @@ Responsabilidade DESTE arquivo (RNF08 - camadas desacopladas):
 Configuração (RNF02 - nunca versionar credenciais):
     export TELEGRAM_BOT_TOKEN="seu_token_aqui"   # pegar no @BotFather
     uv run wokmentor
+
+O Ollama precisa estar rodando (ollama serve). Modelo e host do LLM são
+configurados em bot/engine.py (OLLAMA_MODEL, OLLAMA_HOST).
 """
 
+import asyncio
 import logging
 import os
 
@@ -94,9 +98,12 @@ async def responder_mensagem(update: Update, context: ContextTypes.DEFAULT_TYPE)
     aviso = await update.message.reply_text(MENSAGEM_PROCESSANDO)
 
     try:
-        resposta = engine.gerar_dica(user_id, texto)
-    except TimeoutError:
-        # RF11 / RNF09: tratamento de timeout / rate limit da API do LLM.
+        # gerar_dica é síncrona e demora; numa thread ela não trava o bot
+        # para os outros alunos enquanto o modelo pensa.
+        resposta = await asyncio.to_thread(engine.gerar_dica, user_id, texto)
+    except engine.ErroLLM as e:
+        # RF11 / RNF09: timeout, Ollama fora do ar ou modelo ausente.
+        logger.error("Falha no LLM para user_id=%s: %s", user_id, e)
         await aviso.edit_text(MENSAGEM_ERRO_LLM)
         return
     except Exception:
