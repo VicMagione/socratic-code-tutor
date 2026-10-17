@@ -55,7 +55,16 @@ O engine conversa com o Ollama em `http://localhost:11434`. Se o Ollama não abr
 ollama serve
 ```
 
-### 3. Rodar o bot do Telegram (app + engine)
+### 3. Ligar a engine
+
+A engine (`src/bot/engine.py`) **não é um programa separado**: ela liga sozinha quando é carregada, e há duas formas de fazer isso (com o Ollama do passo 2 rodando):
+
+* **junto com o bot do Telegram:** `uv run wokmentor` (passo 4);
+* **sozinha, no terminal:** `uv run python -i -c "from bot import engine"` (passo 5).
+
+Para usar outro modelo ou outra configuração, defina as variáveis da seção [Configuração opcional da engine](#configuração-opcional-da-engine) **no mesmo terminal**, antes de ligar a engine.
+
+### 4. Rodar o bot do Telegram (app + engine)
 
 1. No Telegram, fale com o [@BotFather](https://t.me/BotFather), envie `/newbot` e copie o token que ele devolver.
 2. Defina o token no terminal (nunca coloque o token no código nem faça commit dele):
@@ -75,21 +84,35 @@ ollama serve
 
 Comandos do bot: `/start`, `/help`, `/novo` e `/reset` (reiniciam a dúvida atual). Qualquer outra mensagem vira uma pergunta para o tutor.
 
-### 4. Testar só o engine (sem Telegram)
+### 5. Usar só a engine (sem Telegram)
 
-O engine não tem interface própria; para conversar com ele direto pelo terminal (com o Ollama rodando):
+Com o Ollama ligado (passo 2), dá para conversar com a engine direto pelo terminal.
+
+**Conversa interativa** (a sessão continua entre as perguntas e o nível de dica sobe de 1 a 4):
+
+```sh
+uv run python -i -c "from bot import engine"
+```
+
+Isso abre o Python já com a engine carregada. No prompt `>>>`, mande as mensagens do aluno:
+
+```python
+>>> print(engine.gerar_dica(1, "Meu while não termina, o que pode ser?"))
+>>> print(engine.gerar_dica(1, "Já conferi a condição e continua em loop."))
+>>> engine.obter_sessao(1).nivel_dica     # mostra o nível de dica atual
+>>> engine.reiniciar_sessao(1)            # o mesmo que /novo no bot
+>>> exit()
+```
+
+O `1` é o id do aluno: ids diferentes são conversas separadas.
+
+**Pergunta única** (cada comando começa uma conversa nova, porque as sessões ficam só na memória):
 
 ```sh
 uv run python -c "from bot import engine; print(engine.gerar_dica(1, 'Meu while não termina, o que pode ser?'))"
 ```
 
-As sessões ficam só na memória, então cada comando acima começa uma conversa nova (nível de dica 1). Para ver o escalonamento de nível, faça várias chamadas no mesmo processo:
-
-```sh
-uv run python -c "from bot import engine; [print(f'--- dica {i}:', engine.gerar_dica(1, 'Ainda não entendi por que meu while não termina.')) for i in range(1, 5)]"
-```
-
-### Configuração opcional do engine
+### Configuração opcional da engine
 
 Variáveis de ambiente lidas por `src/bot/engine.py` (defina do mesmo jeito que o `TELEGRAM_BOT_TOKEN`):
 
