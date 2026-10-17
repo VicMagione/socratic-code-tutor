@@ -37,7 +37,13 @@ logging.basicConfig(
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     level=logging.INFO,
 )
+# O httpx registra cada URL da API do Telegram, e a URL contém o token do bot
+# (RNF02 - nunca expor credenciais). Só avisos e erros dele vão para o log.
+logging.getLogger("httpx").setLevel(logging.WARNING)
 logger = logging.getLogger(__name__)
+
+# Limite de caracteres por mensagem do Telegram.
+TAMANHO_MAXIMO_MENSAGEM = 4096
 
 
 MENSAGEM_BOAS_VINDAS = (
@@ -67,6 +73,20 @@ MENSAGEM_ERRO_LLM = (
 )
 
 MENSAGEM_PROCESSANDO = "🤔 Pensando na melhor pergunta pra te ajudar..."
+
+
+def dividir_mensagem(texto: str, limite: int = TAMANHO_MAXIMO_MENSAGEM) -> list[str]:
+    """Quebra um texto longo em partes que cabem numa mensagem do Telegram, de preferência em quebras de linha."""
+    partes = []
+    while len(texto) > limite:
+        corte = texto.rfind("\n", 0, limite)
+        if corte <= 0:
+            corte = limite
+        partes.append(texto[:corte])
+        texto = texto[corte:].lstrip("\n")
+    if texto:
+        partes.append(texto)
+    return partes
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -111,7 +131,11 @@ async def responder_mensagem(update: Update, context: ContextTypes.DEFAULT_TYPE)
         await aviso.edit_text(MENSAGEM_ERRO_LLM)
         return
 
-    await aviso.edit_text(resposta)
+    # A primeira parte substitui o aviso de "pensando"; o resto vai em mensagens novas.
+    primeira, *restantes = dividir_mensagem(resposta)
+    await aviso.edit_text(primeira)
+    for parte in restantes:
+        await update.message.reply_text(parte)
 
 
 def main() -> None:

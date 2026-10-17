@@ -94,14 +94,13 @@ Com o Ollama ligado (passo 2), dá para conversar com a engine direto pelo termi
 uv run python -i -c "from bot import engine"
 ```
 
-Isso abre o Python já com a engine carregada. No prompt `>>>`, mande as mensagens do aluno:
+Isso abre o Python já com a engine carregada. Quando aparecer o `>>>`, digite (ou cole) **uma linha por vez**, sem o `>>>`, e aperte Enter. Espere a resposta antes de mandar a próxima (a primeira demora mais, porque o modelo está carregando):
 
 ```python
->>> print(engine.gerar_dica(1, "Meu while não termina, o que pode ser?"))
->>> print(engine.gerar_dica(1, "Já conferi a condição e continua em loop."))
->>> engine.obter_sessao(1).nivel_dica     # mostra o nível de dica atual
->>> engine.reiniciar_sessao(1)            # o mesmo que /novo no bot
->>> exit()
+print(engine.gerar_dica(1, "Meu while não termina, o que pode ser?"))
+print(engine.gerar_dica(1, "Já conferi a condição e continua em loop."))
+engine.reiniciar_sessao(1)
+exit()
 ```
 
 O `1` é o id do aluno: ids diferentes são conversas separadas.

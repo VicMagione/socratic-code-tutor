@@ -8,8 +8,8 @@ desacopladas). A interface (bot/app.py) só chama as funções daqui e não sabe
 como a dica é gerada internamente. Isso também ajuda no RNF13 (trocar de
 canal no futuro sem reescrever o core).
 
-O texto do system prompt vem de prompts/system_prompt.py (fonte única do
-prompt); aqui só acrescentamos o contexto da sessão (nível de dica atual).
+O system prompt enviado ao modelo é exatamente o SYSTEM_PROMPT de
+prompts/system_prompt.py (fonte única do prompt), sem nenhum acréscimo.
 
 Configuração por variáveis de ambiente (todas opcionais):
     OLLAMA_MODEL      modelo no Ollama            (padrão: gemma3:270m)
@@ -27,7 +27,7 @@ from functools import cache
 import httpx
 from ollama import Client, ResponseError
 
-from prompts.system_prompt import obter_system_prompt, tratar_resposta
+from prompts.system_prompt import SYSTEM_PROMPT, tratar_resposta
 
 logger = logging.getLogger(__name__)
 
@@ -95,17 +95,6 @@ def pedido_e_resposta_pronta(texto: str) -> bool:
     return any(g in texto_lower for g in gatilhos)
 
 
-def montar_system_prompt(nivel_dica: int) -> str:
-    """System prompt do projeto + contexto da sessão com o nível de dica permitido."""
-    return (
-        obter_system_prompt(com_marcador=True)
-        + "\n\n# CONTEXTO DA SESSÃO\n"
-        + f"Nível de dica permitido agora: até o Nível {nivel_dica} de {NIVEL_MAXIMO} "
-        + "(ver DICAS EM CAMADAS). Não use um nível acima deste. Se o aluno já "
-        + "destravou, volte às perguntas do Nível 1."
-    )
-
-
 @cache
 def _cliente() -> Client:
     return Client(host=HOST, timeout=TIMEOUT)
@@ -125,7 +114,12 @@ def _chamar_llm(mensagens: list) -> str:
         raise ErroLLM(f"Erro do Ollama: {e}") from e
     except (ConnectionError, httpx.HTTPError) as e:
         raise ErroLLM(f"Não consegui falar com o Ollama em {HOST}: {e}") from e
-    return resposta.message.content.strip()
+
+    texto = (resposta.message.content or "").strip()
+    if not texto:
+        # Modelos pequenos às vezes não geram nada; o aluno não pode receber uma mensagem vazia.
+        raise ErroLLM(f"O modelo '{MODELO}' devolveu uma resposta vazia.")
+    return texto
 
 
 def gerar_dica(user_id: int, mensagem: str) -> str:
@@ -134,7 +128,7 @@ def gerar_dica(user_id: int, mensagem: str) -> str:
 
     Fluxo:
       1. Recuperar a sessão/histórico do aluno.
-      2. Montar o prompt com o system prompt + nível de dica atual + histórico.
+      2. Montar o prompt com o system prompt + histórico.
       3. Chamar a API do Ollama (RF10); falhas viram ErroLLM (RF11).
       4. Registrar tentativas de jailbreak em log (RF15).
       5. Retornar o texto da dica ao bot/app.py.
@@ -156,7 +150,7 @@ def gerar_dica(user_id: int, mensagem: str) -> str:
         return resposta
 
     historico = sessao.historico + [{"role": "user", "content": mensagem}]
-    mensagens = [{"role": "system", "content": montar_system_prompt(sessao.nivel_dica)}]
+    mensagens = [{"role": "system", "content": SYSTEM_PROMPT}]
     mensagens += historico[-MAX_MENSAGENS_HISTORICO:]
 
     # Se falhar, a sessão fica intacta e o aluno pode simplesmente reenviar.

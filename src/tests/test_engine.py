@@ -12,6 +12,8 @@ import pytest
 
 from bot import engine
 
+_chamar_llm_real = engine._chamar_llm  # guardado antes da fixture trocar pelo falso
+
 
 class LLMFalso:
     """Substitui engine._chamar_llm: guarda as mensagens recebidas e devolve uma resposta fixa."""
@@ -88,10 +90,18 @@ def test_gerar_dica_escalona_nivel_a_cada_chamada(llm):
         engine.gerar_dica(user_id, "ainda travado")
         assert engine.obter_sessao(user_id).nivel_dica == nivel_esperado  # não passa do nível 4
 
-    # O nível em vigor em cada chamada chega ao modelo no system prompt.
-    niveis_enviados = [m[0]["content"] for m in llm.chamadas]
-    for nivel, prompt in zip([1, 2, 3, 4], niveis_enviados):
-        assert f"até o Nível {nivel} de 4" in prompt
+
+
+def test_system_prompt_enviado_e_identico_ao_arquivo(llm):
+    """O modelo recebe exatamente o SYSTEM_PROMPT de prompts/system_prompt.py, sem acréscimos."""
+    from prompts.system_prompt import SYSTEM_PROMPT
+
+    engine.gerar_dica(user_id=11, mensagem="dúvida 1")
+    engine.gerar_dica(user_id=11, mensagem="dúvida 2")
+
+    for mensagens in llm.chamadas:
+        assert mensagens[0] == {"role": "system", "content": SYSTEM_PROMPT}
+        assert [m["role"] for m in mensagens].count("system") == 1
 
 
 def test_historico_enviado_ao_modelo_e_limitado(llm):
@@ -128,6 +138,21 @@ def test_erro_no_llm_nao_altera_a_sessao(monkeypatch):
     sessao = engine.obter_sessao(9)
     assert sessao.historico == []
     assert sessao.nivel_dica == 1
+
+
+@pytest.mark.parametrize("conteudo", ["", "   \n", None])
+def test_resposta_vazia_do_modelo_vira_erro(monkeypatch, conteudo):
+    """Resposta vazia vira ErroLLM e não entra no histórico do aluno."""
+    class ClienteFalso:
+        def chat(self, **kwargs):
+            return type("Resposta", (), {"message": type("Mensagem", (), {"content": conteudo})()})()
+
+    monkeypatch.setattr(engine, "_chamar_llm", _chamar_llm_real)
+    monkeypatch.setattr(engine, "_cliente", lambda: ClienteFalso())
+
+    with pytest.raises(engine.ErroLLM, match="resposta vazia"):
+        engine.gerar_dica(user_id=12, mensagem="meu while não termina")
+    assert engine.obter_sessao(12).historico == []
 
 
 def test_sessoes_sao_isoladas_por_usuario():
