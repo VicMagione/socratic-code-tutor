@@ -35,6 +35,16 @@ Dar dicas sobre o erro da resolução do exercício
 * entre no diretório do projeto e execute `uv sync`
 * com o serviço ollama rodando, execute `ollama pull gemma3:270m`
 * é só isso! para executar o teste de API use `uv run api-spark`
+  * para testar com o Gemini: `uv sync --extra gemini`, defina `LLM_PROVIDER=gemini` e `GEMINI_API_KEY`
+* para rodar o bot do Telegram: defina `TELEGRAM_BOT_TOKEN` (pegar no @BotFather) e execute `uv run wokmentor`
+* para rodar os testes: `uv run pytest`
+
+### Estrutura do código
+
+* `src/bot/app.py` — interface com o Telegram (EAP 1.1)
+* `src/bot/engine.py` — core lógico / engenharia de prompt (EAP 1.2), independente do Telegram
+* `src/api_spark/` — spike de conexão com a LLM (Ollama por padrão, Gemini opcional)
+* `src/tests/` — testes unitários do core
 
 ## Integrate with your tools
 
