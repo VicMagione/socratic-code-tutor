@@ -27,7 +27,7 @@ from functools import cache
 import httpx
 from ollama import Client, ResponseError
 
-from prompts.system_prompt import SYSTEM_PROMPT, tratar_resposta
+from prompts.system_prompt import SYSTEM_PROMPT, tratar_resposta, VERSAO as SYSTEM_PROMPT_VERSAO
 
 logger = logging.getLogger(__name__)
 
@@ -74,6 +74,16 @@ def reiniciar_sessao(user_id: int) -> None:
     """RF13: comando /novo ou /reset."""
     _sessoes[user_id] = SessaoAluno()
 
+def detalhes(esconder_host: bool=True) -> dict:
+    return {
+        "modelo": MODELO,
+        "host": HOST if not esconder_host else "*******",
+        "timeout": TIMEOUT,
+        "prompt_versao": SYSTEM_PROMPT_VERSAO,
+        "temperatura": TEMPERATURA,
+        "num_ctx": NUM_CTX,
+        "max_mensagens_historico": MAX_MENSAGENS_HISTORICO
+        }
 
 def pedido_e_resposta_pronta(texto: str) -> bool:
     """
