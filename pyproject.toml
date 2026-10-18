@@ -18,6 +18,7 @@ gemini = [
 projetogps-equipeazul = "projetogps_equipeazul:main"
 api-spark = "api_spark:main"
 wokmentor = "bot.app:main"
+teste-dialogo = "tests.test_dialogo:main"
 
 [dependency-groups]
 dev = [
