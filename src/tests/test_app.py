@@ -8,9 +8,12 @@ Rodar com: uv run pytest
 """
 
 import asyncio
+from datetime import datetime
 from types import SimpleNamespace
 
 import pytest
+from telegram import Chat, Document, Message, MessageEntity, PhotoSize, Sticker, Update, User, Voice
+from telegram.ext import Application
 
 from bot import app, engine
 
@@ -110,6 +113,71 @@ def test_falha_no_meio_de_resposta_longa_avisa_em_mensagem_nova(monkeypatch):
 
     aviso = update.message.respostas[0]
     assert aviso.edicoes == ["a" * 4096]  # a 1ª parte da dica continua lá
+
+
+def _update_real(edicao=False, **campos):
+    """Update de verdade do python-telegram-bot, para testar qual handler é escolhido."""
+    chat, aluno = Chat(1, "private"), User(1, "Aluno", False)
+    mensagem = Message(1, datetime.now(), chat, from_user=aluno, **campos)
+    mensagem.set_bot(SimpleNamespace(username="wokmentor_bot"))  # comandos conferem o nome do bot
+    return Update(1, edited_message=mensagem) if edicao else Update(1, message=mensagem)
+
+
+def _comando(texto):
+    return {"text": texto, "entities": [MessageEntity("bot_command", 0, len(texto))]}
+
+
+def _handler_escolhido(update):
+    aplicacao = Application.builder().token("123:teste").build()
+    app.registrar_handlers(aplicacao)
+    for handler in aplicacao.handlers[0]:
+        if handler.check_update(update):
+            return handler.callback
+    return None
+
+
+@pytest.mark.parametrize("update, esperado", [
+    (_update_real(text="meu while não para"), "responder_mensagem"),
+    (_update_real(**_comando("/start")), "start"),
+    (_update_real(**_comando("/novo")), "novo"),
+    (_update_real(photo=[PhotoSize("f", "u", 10, 10)], caption="olha meu código"), "responder_nao_texto"),
+    (_update_real(document=Document("f", "u", file_name="exercicio.py")), "responder_nao_texto"),
+    (_update_real(voice=Voice("f", "u", 3)), "responder_nao_texto"),
+    (_update_real(sticker=Sticker("f", "u", 10, 10, False, False, "regular")), "responder_nao_texto"),
+    (_update_real(edicao=True, text="meu while não para (corrigido)"), "responder_edicao"),
+    (_update_real(edicao=True, **_comando("/novo")), "responder_edicao"),
+], ids=["texto", "start", "novo", "foto", "arquivo", "audio", "figurinha", "texto-editado", "comando-editado"])
+def test_cada_tipo_de_mensagem_vai_para_o_handler_certo(update, esperado):
+    callback = _handler_escolhido(update)
+    assert callback is not None and callback.__name__ == esperado
+
+
+@pytest.mark.parametrize("campos, esperado", [
+    ({"photo": [object()]}, app.MENSAGEM_IMAGEM),
+    ({"document": object()}, app.MENSAGEM_ARQUIVO),
+    ({"voice": object()}, app.MENSAGEM_AUDIO),
+    ({"audio": object()}, app.MENSAGEM_AUDIO),
+    ({"video_note": object()}, app.MENSAGEM_AUDIO),
+    ({}, app.MENSAGEM_NAO_TEXTO),  # figurinha, localização, contato...
+], ids=["foto", "arquivo", "voz", "audio", "video-redondo", "outros"])
+def test_nao_texto_recebe_orientacao_e_nao_entra_no_historico(campos, esperado):
+    tipos = {"photo": None, "document": None, "voice": None, "audio": None, "video_note": None}
+    update = update_falso()
+    for nome, valor in {**tipos, **campos}.items():
+        setattr(update.message, nome, valor)
+
+    asyncio.run(app.responder_nao_texto(update, None))
+
+    assert update.message.respostas == [esperado]
+    assert engine.obter_sessao(1).historico == []
+
+
+def test_mensagem_editada_recebe_orientacao():
+    update = SimpleNamespace(edited_message=MensagemFalsa("texto editado"))
+
+    asyncio.run(app.responder_edicao(update, None))
+
+    assert update.edited_message.respostas == [app.MENSAGEM_EDITADA]
 
 
 def test_resposta_normal_continua_funcionando():
