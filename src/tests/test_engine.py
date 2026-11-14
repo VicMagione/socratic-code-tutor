@@ -8,6 +8,9 @@ depender do Telegram nem de uma API real de LLM: a chamada ao Ollama
 Rodar com: uv run pytest
 """
 
+import threading
+import time
+
 import pytest
 
 from bot import engine
@@ -153,6 +156,47 @@ def test_resposta_vazia_do_modelo_vira_erro(monkeypatch, conteudo):
     with pytest.raises(engine.ErroLLM, match="resposta vazia"):
         engine.gerar_dica(user_id=12, mensagem="meu while não termina")
     assert engine.obter_sessao(12).historico == []
+
+
+def _llm_lento(segundos):
+    """LLM falso que demora, para simular o modelo pensando enquanto chegam outras mensagens."""
+    def chamar(mensagens):
+        time.sleep(segundos)
+        return "resposta para: " + mensagens[-1]["content"]
+    return chamar
+
+
+def test_mensagens_seguidas_do_mesmo_aluno_nao_perdem_historico(monkeypatch):
+    """Fila por aluno: a 2ª mensagem espera a 1ª, e nenhuma conversa some do histórico."""
+    monkeypatch.setattr(engine, "_chamar_llm", _llm_lento(0.3))
+
+    primeira = threading.Thread(target=engine.gerar_dica, args=(13, "mensagem A"))
+    segunda = threading.Thread(target=engine.gerar_dica, args=(13, "mensagem B"))
+    primeira.start()
+    time.sleep(0.05)  # a B chega enquanto o modelo ainda responde a A
+    segunda.start()
+    primeira.join()
+    segunda.join()
+
+    assert [m["content"] for m in engine.obter_sessao(13).historico] == [
+        "mensagem A", "resposta para: mensagem A",
+        "mensagem B", "resposta para: mensagem B",
+    ]
+
+
+def test_alunos_diferentes_sao_atendidos_em_paralelo(monkeypatch):
+    """A fila é por aluno: um aluno esperando o modelo não atrasa os outros."""
+    monkeypatch.setattr(engine, "_chamar_llm", _llm_lento(0.5))
+
+    alunos = [threading.Thread(target=engine.gerar_dica, args=(uid, "dúvida")) for uid in (30, 31, 32)]
+    inicio = time.monotonic()
+    for t in alunos:
+        t.start()
+    for t in alunos:
+        t.join()
+
+    assert time.monotonic() - inicio < 1.0  # em fila única levaria 1,5 s
+    assert all(len(engine.obter_sessao(uid).historico) == 2 for uid in (30, 31, 32))
 
 
 def test_sessoes_sao_isoladas_por_usuario():
