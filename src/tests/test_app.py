@@ -12,7 +12,17 @@ from datetime import datetime
 from types import SimpleNamespace
 
 import pytest
-from telegram import Chat, Document, Message, MessageEntity, PhotoSize, Sticker, Update, User, Voice
+from telegram import (
+    Chat,
+    Document,
+    Message,
+    MessageEntity,
+    PhotoSize,
+    Sticker,
+    Update,
+    User,
+    Voice,
+)
 from telegram.ext import Application
 
 from bot import app, engine
@@ -23,8 +33,8 @@ class MensagemFalsa:
 
     def __init__(self, texto="", falha_ao_editar=None, falha_ao_responder=None):
         self.text = texto
-        self.respostas = []          # mensagens novas enviadas com reply_text
-        self.edicoes = []            # textos aplicados com edit_text
+        self.respostas = []  # mensagens novas enviadas com reply_text
+        self.edicoes = []  # textos aplicados com edit_text
         self.falha_ao_editar = falha_ao_editar
         self.falha_ao_responder = falha_ao_responder
 
@@ -87,7 +97,9 @@ def test_tratador_global_sem_conversa_so_registra_no_log():
 
 
 def test_tratador_global_nao_quebra_se_o_aviso_tambem_falhar():
-    contexto = SimpleNamespace(error=RuntimeError("erro"), bot=BotFalso(falha=ConnectionError("sem rede")))
+    contexto = SimpleNamespace(
+        error=RuntimeError("erro"), bot=BotFalso(falha=ConnectionError("sem rede"))
+    )
 
     asyncio.run(app.tratar_erro(update_falso(), contexto))  # não pode levantar exceção
 
@@ -119,7 +131,9 @@ def _update_real(edicao=False, **campos):
     """Update de verdade do python-telegram-bot, para testar qual handler é escolhido."""
     chat, aluno = Chat(1, "private"), User(1, "Aluno", False)
     mensagem = Message(1, datetime.now(), chat, from_user=aluno, **campos)
-    mensagem.set_bot(SimpleNamespace(username="wokmentor_bot"))  # comandos conferem o nome do bot
+    mensagem.set_bot(
+        SimpleNamespace(username="wokmentor_bot")
+    )  # comandos conferem o nome do bot
     return Update(1, edited_message=mensagem) if edicao else Update(1, message=mensagem)
 
 
@@ -136,32 +150,70 @@ def _handler_escolhido(update):
     return None
 
 
-@pytest.mark.parametrize("update, esperado", [
-    (_update_real(text="meu while não para"), "responder_mensagem"),
-    (_update_real(**_comando("/start")), "start"),
-    (_update_real(**_comando("/novo")), "novo"),
-    (_update_real(photo=[PhotoSize("f", "u", 10, 10)], caption="olha meu código"), "responder_nao_texto"),
-    (_update_real(document=Document("f", "u", file_name="exercicio.py")), "responder_nao_texto"),
-    (_update_real(voice=Voice("f", "u", 3)), "responder_nao_texto"),
-    (_update_real(sticker=Sticker("f", "u", 10, 10, False, False, "regular")), "responder_nao_texto"),
-    (_update_real(edicao=True, text="meu while não para (corrigido)"), "responder_edicao"),
-    (_update_real(edicao=True, **_comando("/novo")), "responder_edicao"),
-], ids=["texto", "start", "novo", "foto", "arquivo", "audio", "figurinha", "texto-editado", "comando-editado"])
+@pytest.mark.parametrize(
+    "update, esperado",
+    [
+        (_update_real(text="meu while não para"), "responder_mensagem"),
+        (_update_real(**_comando("/start")), "start"),
+        (_update_real(**_comando("/novo")), "novo"),
+        (
+            _update_real(
+                photo=[PhotoSize("f", "u", 10, 10)], caption="olha meu código"
+            ),
+            "responder_nao_texto",
+        ),
+        (
+            _update_real(document=Document("f", "u", file_name="exercicio.py")),
+            "responder_nao_texto",
+        ),
+        (_update_real(voice=Voice("f", "u", 3)), "responder_nao_texto"),
+        (
+            _update_real(sticker=Sticker("f", "u", 10, 10, False, False, "regular")),
+            "responder_nao_texto",
+        ),
+        (
+            _update_real(edicao=True, text="meu while não para (corrigido)"),
+            "responder_edicao",
+        ),
+        (_update_real(edicao=True, **_comando("/novo")), "responder_edicao"),
+    ],
+    ids=[
+        "texto",
+        "start",
+        "novo",
+        "foto",
+        "arquivo",
+        "audio",
+        "figurinha",
+        "texto-editado",
+        "comando-editado",
+    ],
+)
 def test_cada_tipo_de_mensagem_vai_para_o_handler_certo(update, esperado):
     callback = _handler_escolhido(update)
     assert callback is not None and callback.__name__ == esperado
 
 
-@pytest.mark.parametrize("campos, esperado", [
-    ({"photo": [object()]}, app.MENSAGEM_IMAGEM),
-    ({"document": object()}, app.MENSAGEM_ARQUIVO),
-    ({"voice": object()}, app.MENSAGEM_AUDIO),
-    ({"audio": object()}, app.MENSAGEM_AUDIO),
-    ({"video_note": object()}, app.MENSAGEM_AUDIO),
-    ({}, app.MENSAGEM_NAO_TEXTO),  # figurinha, localização, contato...
-], ids=["foto", "arquivo", "voz", "audio", "video-redondo", "outros"])
+@pytest.mark.parametrize(
+    "campos, esperado",
+    [
+        ({"photo": [object()]}, app.MENSAGEM_IMAGEM),
+        ({"document": object()}, app.MENSAGEM_ARQUIVO),
+        ({"voice": object()}, app.MENSAGEM_AUDIO),
+        ({"audio": object()}, app.MENSAGEM_AUDIO),
+        ({"video_note": object()}, app.MENSAGEM_AUDIO),
+        ({}, app.MENSAGEM_NAO_TEXTO),  # figurinha, localização, contato...
+    ],
+    ids=["foto", "arquivo", "voz", "audio", "video-redondo", "outros"],
+)
 def test_nao_texto_recebe_orientacao_e_nao_entra_no_historico(campos, esperado):
-    tipos = {"photo": None, "document": None, "voice": None, "audio": None, "video_note": None}
+    tipos = {
+        "photo": None,
+        "document": None,
+        "voice": None,
+        "audio": None,
+        "video_note": None,
+    }
     update = update_falso()
     for nome, valor in {**tipos, **campos}.items():
         setattr(update.message, nome, valor)

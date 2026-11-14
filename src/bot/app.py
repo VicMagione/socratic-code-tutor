@@ -77,8 +77,7 @@ MENSAGEM_ERRO_LLM = (
 )
 
 MENSAGEM_ERRO_GENERICO = (
-    "⚠️ Ops, algo deu errado do meu lado. "
-    "Pode mandar sua mensagem de novo?"
+    "⚠️ Ops, algo deu errado do meu lado. Pode mandar sua mensagem de novo?"
 )
 
 MENSAGEM_PROCESSANDO = "🤔 Pensando na melhor pergunta pra te ajudar..."
@@ -97,9 +96,7 @@ MENSAGEM_ARQUIVO = (
     "Ainda não consigo abrir arquivos. 🙂 Abra o arquivo, copie o código "
     "e cole direto aqui na conversa."
 )
-MENSAGEM_AUDIO = (
-    "Ainda não consigo ouvir áudios. 🙂 Me escreve sua dúvida em texto?"
-)
+MENSAGEM_AUDIO = "Ainda não consigo ouvir áudios. 🙂 Me escreve sua dúvida em texto?"
 MENSAGEM_EDITADA = (
     "Vi que você editou uma mensagem, mas eu só leio mensagens novas. 🙂 "
     "Manda a versão corrigida como uma nova mensagem."
@@ -137,7 +134,9 @@ async def novo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     )
 
 
-async def responder_mensagem(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+async def responder_mensagem(
+    update: Update, context: ContextTypes.DEFAULT_TYPE
+) -> None:
     """
     Handler principal: recebe texto/código do aluno (RF01, RF02) e repassa
     para o core lógico, que decide a dica (RF03/RF04/RF05/RF06).
@@ -194,7 +193,9 @@ def mensagem_para_nao_texto(mensagem) -> str:
     return MENSAGEM_NAO_TEXTO
 
 
-async def responder_nao_texto(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+async def responder_nao_texto(
+    update: Update, context: ContextTypes.DEFAULT_TYPE
+) -> None:
     """Foto, arquivo, áudio, figurinha etc.: orienta o aluno a mandar como texto (não entra no histórico)."""
     await update.message.reply_text(mensagem_para_nao_texto(update.message))
 
@@ -219,7 +220,9 @@ async def tratar_erro(update: object, context: ContextTypes.DEFAULT_TYPE) -> Non
     try:
         await context.bot.send_message(chat_id=chat.id, text=MENSAGEM_ERRO_GENERICO)
     except Exception:
-        logger.exception("Não consegui avisar o aluno sobre o erro (chat_id=%s)", chat.id)
+        logger.exception(
+            "Não consegui avisar o aluno sobre o erro (chat_id=%s)", chat.id
+        )
 
 
 def registrar_handlers(app: Application) -> None:
@@ -232,7 +235,9 @@ def registrar_handlers(app: Application) -> None:
     app.add_handler(CommandHandler("help", help_command, filters=nova))
     app.add_handler(CommandHandler("novo", novo, filters=nova))
     app.add_handler(CommandHandler("reset", novo, filters=nova))
-    app.add_handler(MessageHandler(nova & filters.TEXT & ~filters.COMMAND, responder_mensagem))
+    app.add_handler(
+        MessageHandler(nova & filters.TEXT & ~filters.COMMAND, responder_mensagem)
+    )
     app.add_handler(MessageHandler(nova & ~filters.TEXT, responder_nao_texto))
     app.add_handler(MessageHandler(filters.UpdateType.EDITED_MESSAGE, responder_edicao))
     app.add_error_handler(tratar_erro)
@@ -241,7 +246,7 @@ def registrar_handlers(app: Application) -> None:
 def main() -> None:
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     if not token:
-        raise EnvironmentError(
+        raise OSError(
             "Defina a variável de ambiente TELEGRAM_BOT_TOKEN antes de rodar o bot."
         )
 

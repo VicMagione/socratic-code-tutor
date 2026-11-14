@@ -91,8 +91,9 @@ def test_gerar_dica_escalona_nivel_a_cada_chamada(llm):
     user_id = 4
     for nivel_esperado in [2, 3, 4, 4]:
         engine.gerar_dica(user_id, "ainda travado")
-        assert engine.obter_sessao(user_id).nivel_dica == nivel_esperado  # não passa do nível 4
-
+        assert (
+            engine.obter_sessao(user_id).nivel_dica == nivel_esperado
+        )  # não passa do nível 4
 
 
 def test_system_prompt_enviado_e_identico_ao_arquivo(llm):
@@ -112,7 +113,9 @@ def test_historico_enviado_ao_modelo_e_limitado(llm):
         engine.gerar_dica(user_id=7, mensagem=f"dúvida {i}")
 
     mensagens = llm.chamadas[-1]
-    assert len(mensagens) == 1 + engine.MAX_MENSAGENS_HISTORICO  # system + últimas mensagens
+    assert (
+        len(mensagens) == 1 + engine.MAX_MENSAGENS_HISTORICO
+    )  # system + últimas mensagens
     assert mensagens[-1]["content"] == "dúvida 29"
 
 
@@ -131,6 +134,7 @@ def test_marcador_de_jailbreak_e_removido_e_registrado(llm, monkeypatch, tmp_pat
 
 def test_erro_no_llm_nao_altera_a_sessao(monkeypatch):
     """RF11: se o Ollama falhar, o aluno pode reenviar sem bagunçar o histórico."""
+
     def falha(mensagens):
         raise engine.ErroLLM("Ollama fora do ar")
 
@@ -146,9 +150,14 @@ def test_erro_no_llm_nao_altera_a_sessao(monkeypatch):
 @pytest.mark.parametrize("conteudo", ["", "   \n", None])
 def test_resposta_vazia_do_modelo_vira_erro(monkeypatch, conteudo):
     """Resposta vazia vira ErroLLM e não entra no histórico do aluno."""
+
     class ClienteFalso:
         def chat(self, **kwargs):
-            return type("Resposta", (), {"message": type("Mensagem", (), {"content": conteudo})()})()
+            return type(
+                "Resposta",
+                (),
+                {"message": type("Mensagem", (), {"content": conteudo})()},
+            )()
 
     monkeypatch.setattr(engine, "_chamar_llm", _chamar_llm_real)
     monkeypatch.setattr(engine, "_cliente", lambda: ClienteFalso())
@@ -160,9 +169,11 @@ def test_resposta_vazia_do_modelo_vira_erro(monkeypatch, conteudo):
 
 def _llm_lento(segundos):
     """LLM falso que demora, para simular o modelo pensando enquanto chegam outras mensagens."""
+
     def chamar(mensagens):
         time.sleep(segundos)
         return "resposta para: " + mensagens[-1]["content"]
+
     return chamar
 
 
@@ -179,8 +190,10 @@ def test_mensagens_seguidas_do_mesmo_aluno_nao_perdem_historico(monkeypatch):
     segunda.join()
 
     assert [m["content"] for m in engine.obter_sessao(13).historico] == [
-        "mensagem A", "resposta para: mensagem A",
-        "mensagem B", "resposta para: mensagem B",
+        "mensagem A",
+        "resposta para: mensagem A",
+        "mensagem B",
+        "resposta para: mensagem B",
     ]
 
 
@@ -188,7 +201,10 @@ def test_alunos_diferentes_sao_atendidos_em_paralelo(monkeypatch):
     """A fila é por aluno: um aluno esperando o modelo não atrasa os outros."""
     monkeypatch.setattr(engine, "_chamar_llm", _llm_lento(0.5))
 
-    alunos = [threading.Thread(target=engine.gerar_dica, args=(uid, "dúvida")) for uid in (30, 31, 32)]
+    alunos = [
+        threading.Thread(target=engine.gerar_dica, args=(uid, "dúvida"))
+        for uid in (30, 31, 32)
+    ]
     inicio = time.monotonic()
     for t in alunos:
         t.start()
