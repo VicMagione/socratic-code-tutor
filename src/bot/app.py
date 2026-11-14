@@ -72,6 +72,11 @@ MENSAGEM_ERRO_LLM = (
     "(instabilidade na IA). Tenta de novo em instantes!"
 )
 
+MENSAGEM_ERRO_GENERICO = (
+    "⚠️ Ops, algo deu errado do meu lado. "
+    "Pode mandar sua mensagem de novo?"
+)
+
 MENSAGEM_PROCESSANDO = "🤔 Pensando na melhor pergunta pra te ajudar..."
 
 
@@ -133,9 +138,38 @@ async def responder_mensagem(update: Update, context: ContextTypes.DEFAULT_TYPE)
 
     # A primeira parte substitui o aviso de "pensando"; o resto vai em mensagens novas.
     primeira, *restantes = dividir_mensagem(resposta)
-    await aviso.edit_text(primeira)
-    for parte in restantes:
-        await update.message.reply_text(parte)
+    aviso_substituido = False
+    try:
+        await aviso.edit_text(primeira)
+        aviso_substituido = True
+        for parte in restantes:
+            await update.message.reply_text(parte)
+    except Exception:
+        # Sem isto o aluno ficaria parado no "Pensando..." para sempre. Se até
+        # o aviso de erro falhar, o tratador global (tratar_erro) assume.
+        logger.exception("Falha ao enviar a resposta para user_id=%s", user_id)
+        if aviso_substituido:
+            await update.message.reply_text(MENSAGEM_ERRO_GENERICO)
+        else:
+            await aviso.edit_text(MENSAGEM_ERRO_GENERICO)
+
+
+async def tratar_erro(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """
+    Tratador global de erros (RNF09): qualquer erro não previsto em qualquer
+    handler cai aqui. O detalhe técnico vai só para o log; o aluno recebe uma
+    mensagem amigável em vez de ficar sem resposta, e nunca vê stack trace.
+    """
+    logger.error("Erro não tratado ao processar uma mensagem", exc_info=context.error)
+
+    chat = getattr(update, "effective_chat", None)
+    if chat is None:
+        return  # erro fora de uma conversa (ex.: rede no polling): só o log
+
+    try:
+        await context.bot.send_message(chat_id=chat.id, text=MENSAGEM_ERRO_GENERICO)
+    except Exception:
+        logger.exception("Não consegui avisar o aluno sobre o erro (chat_id=%s)", chat.id)
 
 
 def main() -> None:
@@ -152,6 +186,7 @@ def main() -> None:
     app.add_handler(CommandHandler("novo", novo))
     app.add_handler(CommandHandler("reset", novo))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, responder_mensagem))
+    app.add_error_handler(tratar_erro)
 
     logger.info("WokMentor iniciado. Aguardando mensagens...")
     app.run_polling()
