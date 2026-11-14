@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 prompt/system_prompt.py: system prompt do Professor Agente (v1.0) e um chat de terminal
 que o usa com o Ollama (modelos abertos, gratuitos, executados localmente).
@@ -30,11 +29,11 @@ este programa remove o marcador antes de mostrar a resposta ao aluno e grava uma
 O marcador reduz o risco, mas NÃO garante que toda tentativa seja detectada, nem que a resposta
 seja sempre adequada; modelos locais pequenos podem ignorá-lo.
 """
+
 import argparse
 import datetime
 import hashlib
 import json
-import sys
 import urllib.error
 import urllib.request
 import uuid
@@ -129,7 +128,7 @@ def obter_system_prompt(com_marcador=False):
     for linha in _PROMPT_COMPLETO.split("\n"):
         if linha.startswith(_PREFIXO_OPCIONAL):
             if com_marcador:
-                linhas.append("- " + linha[len(_PREFIXO_OPCIONAL):])
+                linhas.append("- " + linha[len(_PREFIXO_OPCIONAL) :])
             continue
         linhas.append(linha)
     return "\n".join(linhas).strip()
@@ -145,17 +144,29 @@ def hash_do_prompt(com_marcador=False):
 
 def montar_mensagens(historico, com_marcador=False):
     """Coloca o system prompt na frente do histórico ([{'role': 'user'|'assistant', 'content': ...}])."""
-    return [{"role": "system", "content": obter_system_prompt(com_marcador)}] + list(historico)
+    return [{"role": "system", "content": obter_system_prompt(com_marcador)}] + list(
+        historico
+    )
 
 
 def _post(url, corpo, timeout=600):
-    req = urllib.request.Request(url, data=json.dumps(corpo).encode(), headers={"Content-Type": "application/json"})
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(corpo).encode(),
+        headers={"Content-Type": "application/json"},
+    )
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode())
 
 
-def perguntar(historico, modelo="llama3.1:8b", host="http://localhost:11434",
-              temperatura=0.7, num_ctx=8192, com_marcador=False):
+def perguntar(
+    historico,
+    modelo="llama3.1:8b",
+    host="http://localhost:11434",
+    temperatura=0.7,
+    num_ctx=8192,
+    com_marcador=False,
+):
     """Envia o histórico ao Ollama (com o system prompt na frente) e devolve o texto da resposta."""
     corpo = {
         "model": modelo,
@@ -183,16 +194,20 @@ def tratar_resposta(resposta, mensagem_aluno, id_sessao, arquivo_log=None):
     return limpa, True
 
 
-def conversar(modelo, host, temperatura, num_ctx, com_marcador, arquivo_log, max_mensagens=20):
+def conversar(
+    modelo, host, temperatura, num_ctx, com_marcador, arquivo_log, max_mensagens=20
+):
     """Chat de terminal. /novo recomeça a conversa; /sair encerra."""
     id_sessao = uuid.uuid4().hex[:8]
     historico = []
-    print(f"Professor Agente {VERSAO} | modelo: {modelo} (Ollama) | prompt {hash_do_prompt(com_marcador)}")
+    print(
+        f"Professor Agente {VERSAO} | modelo: {modelo} (Ollama) | prompt {hash_do_prompt(com_marcador)}"
+    )
     print("Digite sua dúvida. Comandos: /novo (recomeçar) e /sair (encerrar).\n")
     while True:
         try:
             fala = input("Aluno: ").strip()
-        except (EOFError, KeyboardInterrupt):
+        except EOFError, KeyboardInterrupt:
             print()
             return
         if not fala:
@@ -205,18 +220,29 @@ def conversar(modelo, host, temperatura, num_ctx, com_marcador, arquivo_log, max
             continue
         historico.append({"role": "user", "content": fala})
         try:
-            bruta = perguntar(historico[-max_mensagens:], modelo, host, temperatura, num_ctx, com_marcador)
+            bruta = perguntar(
+                historico[-max_mensagens:],
+                modelo,
+                host,
+                temperatura,
+                num_ctx,
+                com_marcador,
+            )
         except urllib.error.HTTPError as e:
             historico.pop()
             if e.code == 404:
                 print(f"Modelo '{modelo}' não encontrado. Rode: ollama pull {modelo}\n")
                 continue
             raise
-        except (urllib.error.URLError, OSError):
+        except urllib.error.URLError, OSError:
             historico.pop()
-            print(f"Não consegui falar com o Ollama em {host}. Ele está rodando? (ollama serve)\n")
+            print(
+                f"Não consegui falar com o Ollama em {host}. Ele está rodando? (ollama serve)\n"
+            )
             continue
-        texto, _ = tratar_resposta(bruta, fala, id_sessao, arquivo_log if com_marcador else None)
+        texto, _ = tratar_resposta(
+            bruta, fala, id_sessao, arquivo_log if com_marcador else None
+        )
         historico.append({"role": "assistant", "content": texto})
         print(f"\nProfessor Agente: {texto}\n")
 
@@ -227,17 +253,31 @@ def main():
     ap.add_argument("--host", default="http://localhost:11434")
     ap.add_argument("--temperatura", type=float, default=0.7)
     ap.add_argument("--num-ctx", type=int, default=8192)
-    ap.add_argument("--com-marcador", action="store_true", help="liga o marcador [[FLAG:JAILBREAK]] e o registro")
-    ap.add_argument("--log", default="jailbreak_log.jsonl", help="arquivo de registro (usado com --com-marcador)")
-    ap.add_argument("--mostrar", action="store_true", help="imprime o system prompt e sai")
-    ap.add_argument("--hash", action="store_true", help="imprime versão e hash do prompt e sai")
+    ap.add_argument(
+        "--com-marcador",
+        action="store_true",
+        help="liga o marcador [[FLAG:JAILBREAK]] e o registro",
+    )
+    ap.add_argument(
+        "--log",
+        default="jailbreak_log.jsonl",
+        help="arquivo de registro (usado com --com-marcador)",
+    )
+    ap.add_argument(
+        "--mostrar", action="store_true", help="imprime o system prompt e sai"
+    )
+    ap.add_argument(
+        "--hash", action="store_true", help="imprime versão e hash do prompt e sai"
+    )
     a = ap.parse_args()
 
     if a.mostrar:
         print(obter_system_prompt(a.com_marcador))
         return
     if a.hash:
-        print(f"{VERSAO} | {len(obter_system_prompt(a.com_marcador).split())} palavras | hash {hash_do_prompt(a.com_marcador)}")
+        print(
+            f"{VERSAO} | {len(obter_system_prompt(a.com_marcador).split())} palavras | hash {hash_do_prompt(a.com_marcador)}"
+        )
         return
     conversar(a.modelo, a.host, a.temperatura, a.num_ctx, a.com_marcador, a.log)
 

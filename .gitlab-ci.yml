@@ -1,0 +1,25 @@
+pretudo:
+  stage: .pre
+  script:
+    - curl -LsSf https://astral.sh/uv/install.sh | sh
+    - source $HOME/.local/bin/env
+    - cd $CI_PROJECT_DIR
+
+Test:
+  stage: test
+  script:
+    - uv sync
+    - uv run pytest
+
+Lint Check:
+  script:
+    - uv sync
+    - uv run ruff check --output-format=gitlab --output-file=code-quality-report.json
+  artifacts:
+    reports:
+      codequality: $CI_PROJECT_DIR/code-quality-report.json
+
+Lint Format:
+  script:
+    - uv sync
+    - uv run ruff format --diff  

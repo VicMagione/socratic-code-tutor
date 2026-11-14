@@ -28,7 +28,8 @@ from functools import cache
 import httpx
 from ollama import Client, ResponseError
 
-from prompts.system_prompt import SYSTEM_PROMPT, tratar_resposta, VERSAO as SYSTEM_PROMPT_VERSAO
+from prompts.system_prompt import SYSTEM_PROMPT, tratar_resposta
+from prompts.system_prompt import VERSAO as SYSTEM_PROMPT_VERSAO
 
 logger = logging.getLogger(__name__)
 
@@ -53,6 +54,7 @@ class ErroLLM(Exception):
 @dataclass
 class SessaoAluno:
     """Guarda o estado da dúvida atual de um aluno (RF08, RF14)."""
+
     # Histórico no formato do Ollama: {"role": "user" | "assistant", "content": ...}
     historico: list = field(default_factory=list)
     nivel_dica: int = 1  # RF03/RF04: escalonamento 1 -> 2 -> 3 -> 4
@@ -86,7 +88,8 @@ def reiniciar_sessao(user_id: int) -> None:
     """RF13: comando /novo ou /reset."""
     _sessoes[user_id] = SessaoAluno()
 
-def detalhes(esconder_host: bool=True) -> dict:
+
+def detalhes(esconder_host: bool = True) -> dict:
     return {
         "modelo": MODELO,
         "host": HOST if not esconder_host else "*******",
@@ -94,8 +97,9 @@ def detalhes(esconder_host: bool=True) -> dict:
         "prompt_versao": SYSTEM_PROMPT_VERSAO,
         "temperatura": TEMPERATURA,
         "num_ctx": NUM_CTX,
-        "max_mensagens_historico": MAX_MENSAGENS_HISTORICO
-        }
+        "max_mensagens_historico": MAX_MENSAGENS_HISTORICO,
+    }
+
 
 def pedido_e_resposta_pronta(texto: str) -> bool:
     """
@@ -132,7 +136,9 @@ def _chamar_llm(mensagens: list) -> str:
         )
     except ResponseError as e:
         if e.status_code == 404:
-            raise ErroLLM(f"Modelo '{MODELO}' não encontrado. Rode: ollama pull {MODELO}") from e
+            raise ErroLLM(
+                f"Modelo '{MODELO}' não encontrado. Rode: ollama pull {MODELO}"
+            ) from e
         raise ErroLLM(f"Erro do Ollama: {e}") from e
     except (ConnectionError, httpx.HTTPError) as e:
         raise ErroLLM(f"Não consegui falar com o Ollama em {HOST}: {e}") from e
@@ -184,11 +190,17 @@ def _gerar_dica(user_id: int, mensagem: str) -> str:
     # Se falhar, a sessão fica intacta e o aluno pode simplesmente reenviar.
     bruta = _chamar_llm(mensagens)
 
-    resposta, jailbreak = tratar_resposta(bruta, mensagem, sessao.id_sessao, ARQUIVO_LOG_JAILBREAK)
+    resposta, jailbreak = tratar_resposta(
+        bruta, mensagem, sessao.id_sessao, ARQUIVO_LOG_JAILBREAK
+    )
     if jailbreak:
-        logger.warning("Tentativa de jailbreak sinalizada na sessão %s", sessao.id_sessao)
+        logger.warning(
+            "Tentativa de jailbreak sinalizada na sessão %s", sessao.id_sessao
+        )
 
     logger.info("Dica gerada: sessão=%s nível=%s", sessao.id_sessao, sessao.nivel_dica)
     sessao.historico = historico + [{"role": "assistant", "content": resposta}]
-    sessao.nivel_dica = min(sessao.nivel_dica + 1, NIVEL_MAXIMO)  # RF04: escalona até o nível 4
+    sessao.nivel_dica = min(
+        sessao.nivel_dica + 1, NIVEL_MAXIMO
+    )  # RF04: escalona até o nível 4
     return resposta

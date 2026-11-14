@@ -16,17 +16,17 @@ gemini = [
 
 [project.scripts]
 projetogps-equipeazul = "projetogps_equipeazul:main"
-api-spark = "api_spark:main"
 wokmentor = "bot.app:main"
 teste-dialogo = "tests.test_dialogo:main"
 
 [dependency-groups]
 dev = [
     "pytest>=8.0",
+    "ruff>=0.17.5",
 ]
 
 [tool.uv.build-backend]
-module-name = ["projetogps_equipeazul", "api_spark", "bot"]
+module-name = ["projetogps_equipeazul", "bot"]
 
 [tool.pytest.ini_options]
 testpaths = ["src/tests"]
