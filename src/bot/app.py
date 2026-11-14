@@ -21,6 +21,7 @@ configurados em bot/engine.py (OLLAMA_MODEL, OLLAMA_HOST).
 import asyncio
 import logging
 import os
+from collections import defaultdict
 
 from telegram import Update
 from telegram.ext import (
@@ -44,6 +45,9 @@ logger = logging.getLogger(__name__)
 
 # Limite de caracteres por mensagem do Telegram.
 TAMANHO_MAXIMO_MENSAGEM = 4096
+
+# Uma fila (lock) por aluno: suas mensagens são respondidas uma de cada vez, em ordem.
+_filas: defaultdict[int, asyncio.Lock] = defaultdict(asyncio.Lock)
 
 
 MENSAGEM_BOAS_VINDAS = (
@@ -118,9 +122,12 @@ async def responder_mensagem(update: Update, context: ContextTypes.DEFAULT_TYPE)
     aviso = await update.message.reply_text(MENSAGEM_PROCESSANDO)
 
     try:
-        # gerar_dica é síncrona e demora; numa thread ela não trava o bot
-        # para os outros alunos enquanto o modelo pensa.
-        resposta = await asyncio.to_thread(engine.gerar_dica, user_id, texto)
+        # Fila por aluno: a próxima mensagem do mesmo aluno espera aqui, sem
+        # ocupar uma thread, até a anterior terminar.
+        async with _filas[user_id]:
+            # gerar_dica é síncrona e demora; numa thread ela não trava o bot
+            # para os outros alunos enquanto o modelo pensa.
+            resposta = await asyncio.to_thread(engine.gerar_dica, user_id, texto)
     except engine.ErroLLM as e:
         # RF11 / RNF09: timeout, Ollama fora do ar ou modelo ausente.
         logger.error("Falha no LLM para user_id=%s: %s", user_id, e)

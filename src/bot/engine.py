@@ -20,6 +20,7 @@ Configuração por variáveis de ambiente (todas opcionais):
 
 import logging
 import os
+import threading
 import uuid
 from dataclasses import dataclass, field
 from functools import cache
@@ -62,6 +63,17 @@ class SessaoAluno:
 # Sessões em memória, isoladas por usuário (RF14).
 # Em produção isso pode virar um banco simples (sqlite) sem mudar a interface.
 _sessoes: dict[int, SessaoAluno] = {}
+
+# Fila por aluno: mensagens do mesmo aluno são processadas uma de cada vez,
+# senão duas chamadas simultâneas leem o mesmo histórico e a última a terminar
+# apaga a conversa da outra. Alunos diferentes continuam em paralelo.
+_travas: dict[int, threading.Lock] = {}
+_trava_das_travas = threading.Lock()
+
+
+def _trava_do_aluno(user_id: int) -> threading.Lock:
+    with _trava_das_travas:
+        return _travas.setdefault(user_id, threading.Lock())
 
 
 def obter_sessao(user_id: int) -> SessaoAluno:
@@ -144,8 +156,14 @@ def gerar_dica(user_id: int, mensagem: str) -> str:
       5. Retornar o texto da dica ao bot/app.py.
 
     É síncrona e pode demorar: quem chama de código async deve usar
-    asyncio.to_thread para não travar os outros alunos.
+    asyncio.to_thread para não travar os outros alunos. Chamadas do mesmo
+    aluno esperam a anterior terminar (fila por aluno).
     """
+    with _trava_do_aluno(user_id):
+        return _gerar_dica(user_id, mensagem)
+
+
+def _gerar_dica(user_id: int, mensagem: str) -> str:
     sessao = obter_sessao(user_id)
 
     # RF05/RF06: nunca entregar código/resposta pronta, mesmo se pedirem.
