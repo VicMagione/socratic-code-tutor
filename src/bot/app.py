@@ -83,6 +83,28 @@ MENSAGEM_ERRO_GENERICO = (
 
 MENSAGEM_PROCESSANDO = "🤔 Pensando na melhor pergunta pra te ajudar..."
 
+# Respostas para o que não é texto: o aluno precisa saber o que fazer em vez
+# de ficar sem resposta.
+MENSAGEM_NAO_TEXTO = (
+    "Por enquanto eu só entendo mensagens de texto. 🙂 "
+    "Me escreve sua dúvida ou cole o seu código direto aqui na conversa."
+)
+MENSAGEM_IMAGEM = (
+    "Ainda não consigo ler imagens. 🙂 Copie o seu código (ou o enunciado) "
+    "e cole direto aqui na conversa, como texto."
+)
+MENSAGEM_ARQUIVO = (
+    "Ainda não consigo abrir arquivos. 🙂 Abra o arquivo, copie o código "
+    "e cole direto aqui na conversa."
+)
+MENSAGEM_AUDIO = (
+    "Ainda não consigo ouvir áudios. 🙂 Me escreve sua dúvida em texto?"
+)
+MENSAGEM_EDITADA = (
+    "Vi que você editou uma mensagem, mas eu só leio mensagens novas. 🙂 "
+    "Manda a versão corrigida como uma nova mensagem."
+)
+
 
 def dividir_mensagem(texto: str, limite: int = TAMANHO_MAXIMO_MENSAGEM) -> list[str]:
     """Quebra um texto longo em partes que cabem numa mensagem do Telegram, de preferência em quebras de linha."""
@@ -161,6 +183,27 @@ async def responder_mensagem(update: Update, context: ContextTypes.DEFAULT_TYPE)
             await aviso.edit_text(MENSAGEM_ERRO_GENERICO)
 
 
+def mensagem_para_nao_texto(mensagem) -> str:
+    """Escolhe a orientação certa para o tipo de conteúdo que o aluno mandou."""
+    if mensagem.photo:
+        return MENSAGEM_IMAGEM
+    if mensagem.document:
+        return MENSAGEM_ARQUIVO
+    if mensagem.voice or mensagem.audio or mensagem.video_note:
+        return MENSAGEM_AUDIO
+    return MENSAGEM_NAO_TEXTO
+
+
+async def responder_nao_texto(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """Foto, arquivo, áudio, figurinha etc.: orienta o aluno a mandar como texto (não entra no histórico)."""
+    await update.message.reply_text(mensagem_para_nao_texto(update.message))
+
+
+async def responder_edicao(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """Mensagem editada: o tutor não reprocessa, para não bagunçar o histórico da conversa."""
+    await update.edited_message.reply_text(MENSAGEM_EDITADA)
+
+
 async def tratar_erro(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
     """
     Tratador global de erros (RNF09): qualquer erro não previsto em qualquer
@@ -179,6 +222,22 @@ async def tratar_erro(update: object, context: ContextTypes.DEFAULT_TYPE) -> Non
         logger.exception("Não consegui avisar o aluno sobre o erro (chat_id=%s)", chat.id)
 
 
+def registrar_handlers(app: Application) -> None:
+    """Liga cada tipo de mensagem ao seu handler. Separado do main() para poder ser testado."""
+    # Só mensagens novas: edições caem no handler de edição logo abaixo (os
+    # handlers de texto usam update.message, que é vazio numa edição).
+    nova = filters.UpdateType.MESSAGE
+
+    app.add_handler(CommandHandler("start", start, filters=nova))
+    app.add_handler(CommandHandler("help", help_command, filters=nova))
+    app.add_handler(CommandHandler("novo", novo, filters=nova))
+    app.add_handler(CommandHandler("reset", novo, filters=nova))
+    app.add_handler(MessageHandler(nova & filters.TEXT & ~filters.COMMAND, responder_mensagem))
+    app.add_handler(MessageHandler(nova & ~filters.TEXT, responder_nao_texto))
+    app.add_handler(MessageHandler(filters.UpdateType.EDITED_MESSAGE, responder_edicao))
+    app.add_error_handler(tratar_erro)
+
+
 def main() -> None:
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     if not token:
@@ -188,12 +247,7 @@ def main() -> None:
 
     app = Application.builder().token(token).build()
 
-    app.add_handler(CommandHandler("start", start))
-    app.add_handler(CommandHandler("help", help_command))
-    app.add_handler(CommandHandler("novo", novo))
-    app.add_handler(CommandHandler("reset", novo))
-    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, responder_mensagem))
-    app.add_error_handler(tratar_erro)
+    registrar_handlers(app)
 
     logger.info("WokMentor iniciado. Aguardando mensagens...")
     app.run_polling()
