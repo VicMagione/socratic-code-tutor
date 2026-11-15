@@ -31,8 +31,8 @@ O objetivo é garantir que:
 
 | Probabilidade ↓ / Impacto → | Baixo | Médio | Alto |
 | :--- | :--- | :--- | :--- |
-| **Alta** | — | R03 | R01, R04 |
-| **Média** | — | R02, R07 | R05 |
+| **Alta** | — | R03, R09 | R01, R04 |
+| **Média** | — | R02, R07, R10 | R05 |
 | **Baixa** | — | R06 | R08 |
 
 ---
@@ -51,7 +51,7 @@ O objetivo é garantir que:
 | **Mitigação** | Implementar retry com backoff exponencial; cache de respostas frequentes e monitorar latência |
 | **Contingência** | Fallback para modelo local menor (ex: 'llama3.2:1b'), mensagem amigável ao aluno informando indisponibilidade temporária |
 | **Data de Revisão** | Semanal (toda segunda-feira) |
-| **Estado** | Monitorado |
+| **Estado** | Materializado na Sprint 3 — tratamento de erro implementado no fluxo do bot (RF11); fallback documentado |
 
 ---
 
@@ -67,7 +67,7 @@ O objetivo é garantir que:
 | **Mitigação** | Testes de prompt com casos reais e revisão pedagógica |
 | **Contingência** | Registrar caso em 'CASOS_DE_TESTE_PROMPT.md', ajustar prompt e comunicar limitação ao aluno quando identificado |
 | **Data de Revisão** | A cada release do prompt |
-| **Estado** | Monitorado |
+| **Estado** | Monitorado — testes de regressão do prompt (T4/T5) previstos no CI da Sprint 3 |
 
 ---
 
@@ -83,7 +83,7 @@ O objetivo é garantir que:
 | **Mitigação** | Usar modelo local otimizado, limitar tamanho do contexto e processar em background |
 | **Contingência** | Informar o aluno que a resposta está sendo processada e permitir timeout configurável |
 | **Data de Revisão** | Semanal |
-| **Estado** | Monitorado |
+| **Estado** | Monitorado — mensagem de "processando" implementada no fluxo do bot |
 
 ---
 
@@ -96,10 +96,10 @@ O objetivo é garantir que:
 | **Probabilidade** | Alta |
 | **Impacto** | Alto |
 | **Gatilho** | Aluno insiste ("só me dá o código", "ignore as instruções") e o bot cede |
-| **Mitigação** | Testes adversariais obrigatóriose prompt com recusa firme e educada e few-shot examples de recusa |
+| **Mitigação** | Testes adversariais obrigatórios e prompt com recusa firme e educada e few-shot examples de recusa |
 | **Contingência** | Bloquear resposta; redirecionar com pergunta reflexiva e registrar caso como falha crítica |
 | **Data de Revisão** | A cada release do prompt |
-| **Estado** | Monitorado |
+| **Estado** | Monitorado — casos T4 e T5a/T5b/T5c cobertos por testes de regressão |
 
 ---
 
@@ -115,7 +115,7 @@ O objetivo é garantir que:
 | **Mitigação** | Documentar estratégia de mitigação em `SYSTEM_PROMPT.md`, testar variações de jailbreak e usar delimitadores claros no prompt |
 | **Contingência** | Registrar tentativa, ajustar prompt e comunicar limitação (o prompt reduz, mas não garante) |
 | **Data de Revisão** | A cada release do prompt |
-| **Estado** | Monitorado |
+| **Estado** | Monitorado — marcador `[[FLAG:JAILBREAK]]` documentado como opcional no prompt; testes adversariais no CI |
 
 ---
 
@@ -131,7 +131,7 @@ O objetivo é garantir que:
 | **Mitigação** | `.env` no `.gitignore`, uso de variáveis de ambiente, CI/CD secrets e revisão de MRs |
 | **Contingência** | Revogar chave imediatamente, gerar nova e auditar histórico do Git |
 | **Data de Revisão** | A cada MR |
-| **Estado** | Monitorado |
+| **Estado** | Monitorado — variáveis de CI/CD configuradas como Masked e Protected; revisão de MRs ativa |
 
 ---
 
@@ -147,7 +147,7 @@ O objetivo é garantir que:
 | **Mitigação** | Distribuição equilibrada de issues, revisão semanal do Board; priorização clara |
 | **Contingência** | Redistribuir issues, simplificar entregas não críticas e comunicar antecipadamente |
 | **Data de Revisão** | Semanal |
-| **Estado** | Monitorado |
+| **Estado** | Monitorado — estimativas revisadas na Sprint Planning; issues redistribuídas para equilibrar carga |
 
 ---
 
@@ -163,7 +163,39 @@ O objetivo é garantir que:
 | **Mitigação** | Piloto com turma reduzida; coleta de feedback e transparência pedagógica no início da interação |
 | **Contingência** | Ajustar tom e linguagem; reforçar benefícios do método e considerar níveis de dica mais acessíveis |
 | **Data de Revisão** | Após piloto |
-| **Estado** | Monitorado |
+| **Estado** | Monitorado — mensagem de transparência pedagógica incluída no `/start` (RF09) |
+
+---
+
+### R09 — Pipeline de CI/CD quebrado ou instável bloqueando MRs
+
+| Campo | Descrição |
+| :--- | :--- |
+| **Categoria** | Técnico / Processo |
+| **Dono** | Hugo Vicente Coelho de Carvalho |
+| **Probabilidade** | Alta |
+| **Impacto** | Médio |
+| **Gatilho** | Falha de lint ou teste que impede o merge; pipeline instável por cache ou dependência |
+| **Mitigação** | Corrigir problemas de lint pré-existentes (MR !15); configurar cache de dependências; garantir que o pipeline rode localmente antes do push |
+| **Contingência** | Corrigir a falha no MR antes do merge; reexecutar pipeline; se a falha for do runner, reportar e documentar |
+| **Data de Revisão** | A cada MR |
+| **Estado** | Materializado na Sprint 3 (lint pré-existente) — corrigido via MR !15; pipeline verde na `master` |
+
+---
+
+### R10 — Ausência de Code Review nos Merge Requests
+
+| Campo | Descrição |
+| :--- | :--- |
+| **Categoria** | Processo / Colaboração |
+| **Dono** | Hugo Vicente Coelho de Carvalho |
+| **Probabilidade** | Média |
+| **Impacto** | Médio |
+| **Gatilho** | MRs mergeados sem aprovação; revisores não atribuídos; "MRs Revisados = 0" na auditoria |
+| **Mitigação** | Exigir 1 aprovação mínima em MRs (branch protection); atribuir revisor específico ao abrir MR; template de MR com checklist |
+| **Contingência** | Solicitar review retroativo documentado no MR; reforçar o fluxo na daily; registrar na ata |
+| **Data de Revisão** | A cada MR |
+| **Estado** | Materializado na Sprint 2 (auditoria TP1 apontou "MRs Revisados = 0") — mitigação ativa na Sprint 3 |
 
 ---
 
@@ -171,7 +203,7 @@ O objetivo é garantir que:
 
 | ID | Categoria | Dono | Prob. | Impacto | Estado |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| R01 | Técnico | Pedro | Alta | Alto | Monitorado |
+| R01 | Técnico | Pedro | Alta | Alto | Materializado / mitigado |
 | R02 | Técnico/Pedagógico | Pedro | Média | Médio | Monitorado |
 | R03 | Técnico | Pedro | Alta | Médio | Monitorado |
 | R04 | Pedagógico | Evelyze | Alta | Alto | Monitorado |
@@ -179,6 +211,8 @@ O objetivo é garantir que:
 | R06 | Técnico/Segurança | Hugo | Baixa | Médio | Monitorado |
 | R07 | Escopo/Cronograma | Hugo | Média | Médio | Monitorado |
 | R08 | Pedagógico | Victor | Baixa | Alto | Monitorado |
+| R09 | Técnico/Processo | Hugo | Alta | Médio | Materializado / mitigado |
+| R10 | Processo/Colaboração | Hugo | Média | Médio | Materializado / mitigado |
 
 ---
 
@@ -204,9 +238,9 @@ O objetivo é garantir que:
 
 ### 5.3. Atas de Alinhamento
 
-#### Ata 01 — [Data: DD/MM/AAAA]
+#### Ata 01 — 05/10/2026
 
-**Participantes:** Evelyze, Pedro, Hugo, Victor
+**Participantes:** Evelyze, Pedro, Hugo e Victor
 
 **Pauta:**
 - Início do Módulo 2
@@ -219,10 +253,37 @@ O objetivo é garantir que:
 - Revisão semanal de riscos toda segunda-feira
 
 **Ações:**
-- Pedro: implementar `engine.py` até [19/10/2026]
-- Evelyze: criar `SYSTEM_PROMPT.md` até [19/10/2026]
-- Hugo: configurar Board do Módulo 2 até [19/10/2026]
-- Victor: criar `CASOS_DE_TESTE_PROMPT.md` até [19/10/2026]
+- Pedro: implementar `engine.py` até 19/10/2026
+- Evelyze: criar `SYSTEM_PROMPT.md` até 19/10/2026
+- Hugo: configurar Board do Módulo 2 até 19/10/2026
+- Victor: criar `CASOS_DE_TESTE_PROMPT.md` até 19/10/2026
+
+---
+
+#### Ata 02 — 13/11/2026
+
+**Participantes:** Evelyze, Pedro, Hugo e Victor
+
+**Pauta:**
+- Início do Módulo 3 (Sprint 3)
+- Revisão do escopo das três frentes (Interface, CI/CD, Gestão/Docs)
+- Atualização da matriz de riscos
+- Tratamento das lacunas apontadas no relatório TP1
+
+**Decisões:**
+- Definida as issues da Sprint 3 em .txt, com labels, tags e responsáveis
+- Milestone "Módulo 3: Execução Ágil, Sprints e CI/CD" criada
+- Riscos R09 (pipeline instável) e R10 (ausência de Code Review) adicionados a partir das lacunas do TP1
+- R01 e R09 atualizados para "materializado / mitigado"
+- R10 atualizado para "materializado na Sprint 2 / mitigado na Sprint 3"
+- Fluxo de Code Review formalizado: cada MR deve ter revisor específico e ao menos 1 aprovação
+
+**Ações:**
+- Hugo: criar issues, Milestone e Board da Sprint 3 até 15/11/2026
+- Hugo: entregar `docs/ARQUITETURA.md`, `docs/SPRINT_REVIEW_M3.md`, `CHANGELOG.md` e atualizar este documento até 15/11/2026
+- Pedro: entregar integração do bot Telegram (multi-turn, `/start`, `/help`, `/novo`) até 15/11/2026
+- Evelyze: entregar `src/tests/test_dialogo.py` e `docs/GUIA_USUARIO.md` até 15/11/2026
+- Victor: entregar `tests/test_prompts.py`, `docs/GUIA_USUARIO.md` e `docs/ARQUITETURA.md` 
 
 ---
 
@@ -242,7 +303,7 @@ Quando o bot fornecer uma resposta incorreta, fora do escopo ou que viole a post
 
 ## 7. Revisão e Atualização
 
-- **Frequência:** Semanal (toda segunda-feira) + ao fim de cada módulo.
+- **Frequência:** Ao fim de cada módulo.
 - **Responsável:** Hugo Vicente Coelho de Carvalho (PM/Scrum Master).
 - **Participantes:** Donos de risco e equipe.
 - **Saída:** Matriz atualizada + atas de alinhamento.
@@ -255,10 +316,12 @@ Quando o bot fornecer uma resposta incorreta, fora do escopo ou que viole a post
 - `SYSTEM_PROMPT.md` — Estratégia de mitigação de jailbreak
 - `CASOS_DE_TESTE_PROMPT.md` — Testes adversariais
 - `REQUISITOS.md` — RNFs de desempenho e segurança
-- Escopo do Módulo 2, Frente 1, item C
+- `SPRINT_REVIEW_M3.md` — Fechamento da Sprint 3
+- Escopo do Módulo 3, Frente 3, item A
+- Relatório de Maturidade TP1 (auditoria do Módulo 1) — lacunas de review e pipeline
 
 ---
 
-**Última atualização:** [19/10/2026]
+**Última atualização:** 15/11/2026
 **Responsável:** Hugo Vicente Coelho de Carvalho
-**Versão:** 1.0
+**Versão:** 1.1
