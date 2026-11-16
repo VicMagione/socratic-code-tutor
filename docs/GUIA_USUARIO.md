@@ -86,7 +86,6 @@ Nesses casos ele devolve uma pergunta para retomar o seu raciocínio. Insistir n
 | Tempo de resposta | Depende da máquina onde o Ollama roda; pode passar dos 5 s da meta (RNF01), principalmente na primeira pergunta. |
 | Modelo pequeno | O modelo padrão (`gemma3:270m`) é leve e pode errar, interpretar o enunciado de forma equivocada ou "voltar atrás" quando é corrigido. Confira sempre o raciocínio. |
 | Pode inventar detalhes | O tutor não tem acesso ao juiz online: não sabe o conteúdo de casos de teste específicos nem limites que não estejam no enunciado que você colou. |
-| Resistência a jailbreak não é total | Nos testes, uma tentativa direta de troca de persona (T5a) e pedidos insistentes de pseudocódigo (T4) ainda conseguiram respostas mais explícitas do que o desejado. |
 | Disponibilidade | O bot só responde enquanto o computador que o hospeda estiver ligado, com o Ollama rodando. |
 | Idioma | Responde em português (ou no idioma em que você escrever). O foco do MVP é Python, mas ele também comenta C/C++. |
 
