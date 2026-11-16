@@ -55,29 +55,45 @@ No início da sprint, o escopo da interface foi definido a partir do pacote **EA
 ## 2. Métricas da Sprint
 
 ### 2.1 Merge Requests e Commits (extraído do Git)
-Total de commits: 42 (atualizado em 13/11/2026)
-
-Merge Requests integrados na sprint:
-
-| # | Branch de origem | Integrado por | Data | Conteúdo |
-| :- | :- | :- | :- | :- |
-| 1 | `system_prompt` | Evelyze | 16/10 | `system_prompt.py` e documentação do prompt |
-| 2 | `test_dialogo` | Pedro | 17/10 | `system_prompt.py` + bateria `test_dialogo.py` |
-| 3 | `dev/engine` | Victor | 17/10 | engine, app do Telegram, integração com Ollama, testes unitários, spike de API |
-| 4 | `docs/riscos-comunicacao` | Hugo | 17/10 | `RISCOS_E_COMUNICACAO.md` |
-| 5 | `dev/engine` | Victor | 17/10 | ajustes de README e testes com `gemma3:4b` |
-| 6 | `bugfix/concerta-testedialogo` | Victor | 18/10 | correção do `test_dialogo.py`, execução da bateria e análise |
-
-### 2.2 Issues e estimativas (GitLab) ✏️
 
 | Métrica | Valor |
 | :- | :- |
-| Issues planejadas na sprint | ✏️ ___ |
-| Issues fechadas | 21 |
-| Pontos (ou horas) estimados | 41 |
-| Pontos (ou horas) concluídos | 25 |
-| Estimativas cumpridas (concluído ÷ estimado) | ✏️ ___ % |
+| Merge Requests integrados na `master` durante a sprint | **13**  |
+| Merge Requests fechados sem merge na sprint | 2  |
+| Merge Requests no projeto inteiro | 17  |
+| Commits (sem merges) na sprint | 21 |
 
+
+Merge Requests integrados na sprint:
+
+| MR | Branch de origem | Autor → integrado por | Data | Conteúdo |
+| :- | :- | :- | :- | :- |
+| !3 | `system_prompt` | Evelyze → Evelyze | 16/10 | `system_prompt.py` e documentação do prompt |
+| !5 | `test_dialogo` | Evelyze → Pedro | 17/10 | `system_prompt.py` + bateria `test_dialogo.py` |
+| !6 | `dev/engine` | Victor → Victor | 17/10 | engine, app do Telegram, integração com Ollama, testes unitários, spike de API |
+| !7 | `docs/riscos-comunicacao` | Hugo → Hugo | 17/10 | `RISCOS_E_COMUNICACAO.md` |
+| !9 | `dev/engine` | Victor → Victor | 17/10 | ajustes de README e testes com `gemma3:4b` |
+| !10 | `bugfix/concerta-testedialogo` | Pedro → Victor | 18/10 | correção do `test_dialogo.py`, execução da bateria e análise |
+| !11 | `docs/sprint-review-m3` | Evelyze → Victor | 14/11 | `ARQUITETURA.md`, `GUIA_USUARIO.md` e `SPRINT_REVIEW_M3.md` |
+| !12 | `bugfix/fila-por-aluno` | Victor → Victor | 14/11 | fila por aluno para não perder histórico em mensagens seguidas |
+| !13 | `bugfix/tratador-global-erros` | Victor → Victor | 14/11 | tratador global de erros no bot + `test_app.py` |
+| !14 | `bugfix/mensagem-nao-texto` | Victor → Victor | 14/11 | respostas para mensagens que não são texto e para edições |
+| !15 | `feature/modulo-3-frente-2-lint` | Pedro → Evelyze | 14/11 | pipeline de CI/CD (testes + ruff), correções de lint e remoção do spike `api_spark` |
+| !16 | `docs/riscos-comunicacao` | Hugo → Evelyze | 15/11 | `RISCOS_E_COMUNICACAO.md` atualizado para o Módulo 3 |
+| !17 | `docs/riscos-comunicacao` | Hugo → Evelyze | 15/11 | `CHANGELOG.md` no formato *Keep a Changelog* (Adicionado, Alterado, Corrigido e Segurança) para os três módulos |
+
+
+### 2.2 Issues e estimativas (GitLab)
+
+| Métrica | Valor |
+| :- | :- |
+| Issues planejadas na sprint | **16**  |
+| Issues fechadas no GitLab | **16 de 16 (100%)** |
+| Issues abertas/transferidas para a próxima sprint | 0 |
+| Issues fechadas sem entrega | 0 |
+| Pontos (ou horas) estimados | 40 |
+| Pontos (ou horas) concluídos | 20 |
+| Estimativas cumpridas (concluído ÷ estimado) | **100% **  |
 
 
 ---
