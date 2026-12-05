@@ -1,3 +1,5 @@
+![badge de pipeline](https://git.juninho.com.br/cefet-gps-2026/gps-projetos-integradores/projetogps_equipeazul/badges/master/pipeline.svg)
+
 # Nome do Projeto & Logotipo/Identidade: WokMentor
 
 Tabela de Integrantes e Papéis: 
@@ -11,7 +13,6 @@ Tabela de Integrantes e Papéis:
 | Victor Gabriel Magione Soares | @vicmagione | victormagione@gmail.com | Product Owner & Engenharia de Prompt |
 
 Stack Tecnológica Escolhida: Linguagem (Python), Framework (N/A), Interface (Bot Telegram) e Provedor de LLM (Ollama).
-
 
 ## PROBLEMA REAL: 
 
@@ -27,6 +28,10 @@ Canal: TELEGRAM
 ## COMPORTAMENTO DA IA:
 
 Dar dicas sobre o erro da resolução do exercício
+
+## Uso
+
+![vídeo usando o programa](docs/uso.gif)
 
 ## Para executar:
 
@@ -148,31 +153,3 @@ Variáveis de ambiente lidas por `src/bot/engine.py` (defina do mesmo jeito que 
 * `src/prompts/system_prompt.py` — system prompt do Professor Agente (fonte única, usado pelo engine)
 * `src/tests/test_engine.py` — testes unitários do engine
 * `src/tests/test_dialogo.py` — bateria de diálogo T1–T7 contra o Ollama
-
-## Integrate with your tools
-
-* [Set up project integrations](https://git.juninho.com.br/evelyze/projetogps_equipeazul/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-
-
-
-
-
