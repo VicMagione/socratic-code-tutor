@@ -1,6 +1,10 @@
 ![badge de pipeline](https://git.juninho.com.br/cefet-gps-2026/gps-projetos-integradores/projetogps_equipeazul/badges/master/pipeline.svg)
 
-# Nome do Projeto & Logotipo/Identidade: WokMentor
+# Socratic Code Tutor
+
+Tutor de programação que conversa com o aluno pelo Telegram, usando um modelo de linguagem local via Ollama. Em vez de entregar a resposta, ele lê o código ou a dúvida e devolve perguntas e dicas que ficam mais diretas a cada tentativa, sem mandar a solução pronta.
+
+> Projeto acadêmico da **Equipe Azul**, feito no Trabalho Prático Integrador da disciplina Gestão de Projetos de Software (2026-2), com o Prof. Aléssio Miranda Júnior. Durante a disciplina o projeto se chamava **WokMentor**, nome que o bot ainda usa nas mensagens e no comando `uv run wokmentor`.
 
 Tabela de Integrantes e Papéis: 
 
@@ -40,8 +44,8 @@ Dar dicas sobre o erro da resolução do exercício
 1. Instale o [uv](https://docs.astral.sh/uv/getting-started/installation/) e o [Ollama](https://docs.ollama.com/quickstart).
 2. Clone o repositório e entre na pasta do projeto:
    ```sh
-   git clone https://git.juninho.com.br/cefet-gps-2026/gps-projetos-integradores/projetogps_equipeazul.git
-   cd projetogps_equipeazul
+   git clone https://github.com/VicMagione/socratic-code-tutor.git
+   cd socratic-code-tutor
    ```
 3. Instale as dependências (o uv baixa o Python 3.14 sozinho, se precisar):
    ```sh
