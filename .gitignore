@@ -1,3 +1,7 @@
 .secret_env
 *__pycache__*
 src/tests/resultados*
+.env
+*.pyc
+jailbreak_log.jsonl
+*laudo*

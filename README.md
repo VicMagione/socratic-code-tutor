@@ -1,5 +1,3 @@
-![badge de pipeline](https://git.juninho.com.br/cefet-gps-2026/gps-projetos-integradores/projetogps_equipeazul/badges/master/pipeline.svg)
-
 # Socratic Code Tutor
 
 Tutor de programação que conversa com o aluno pelo Telegram, usando um modelo de linguagem local via Ollama. Em vez de entregar a resposta, ele lê o código ou a dúvida e devolve perguntas e dicas que ficam mais diretas a cada tentativa, sem mandar a solução pronta.
@@ -9,7 +7,7 @@ Tutor de programação que conversa com o aluno pelo Telegram, usando um modelo 
 Tabela de Integrantes e Papéis: 
 
 
-| Nome Completo | Usuário GitLab | E-mail | Papel Principal na Equipe | 
+| Nome Completo | Usuário | E-mail | Papel Principal na Equipe | 
 | :- | :- | :- | :- | 
 | Evelyze Pinheiro dos Reis | @evelyze | evelyzepinheiro@gmail.com | Product Owner & Engenharia de Prompt  | 
 | Pedro Cláudio Jácome | @pejacome | pedro@claudiojacome.com.br | Dev Backend & IA | 
