@@ -5,3 +5,4 @@ src/tests/resultados*
 *.pyc
 jailbreak_log.jsonl
 *laudo*
+relatorio-checkpoint*
