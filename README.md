@@ -14,7 +14,7 @@ Tabela de Integrantes e Papéis:
 | Evelyze Pinheiro dos Reis | @evelyze | evelyzepinheiro@gmail.com | Product Owner & Engenharia de Prompt  | 
 | Pedro Cláudio Jácome | @pejacome | pedro@claudiojacome.com.br | Dev Backend & IA | 
 | Hugo Vicente Coelho de Carvalho | @hugovicente | hugovicente2208@gmail.com | PM/ Scrum Master & CI/CD |
-| Victor Gabriel Magione Soares | @vicmagione | victormagione@gmail.com | Dev Frontend |
+| Victoria Melissa | @vicmagione | victoriamelissa2313@gmail.com | Dev Frontend |
 
 Stack Tecnológica Escolhida: Linguagem (Python), Framework (N/A), Interface (Bot Telegram) e Provedor de LLM (Ollama).
 

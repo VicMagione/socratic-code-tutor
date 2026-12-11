@@ -5,7 +5,7 @@
 | Projeto | WokMentor — tutor socrático de programação (Telegram + Ollama) |
 | Equipe | Equipe Azul |
 | Período analisado | Semestre letivo 2026/2 — Módulos 1, 2 e 3 (21/09/2026 a 04/12/2026) |
-| Participantes | Evelyze Pinheiro dos Reis, Pedro Cláudio Jácome, Hugo Vicente Coelho de Carvalho, Victor Gabriel Magione Soares |
+| Participantes | Evelyze Pinheiro dos Reis, Pedro Cláudio Jácome, Hugo Vicente Coelho de Carvalho, Victoria Melissa |
 | Formato | Retrospectiva pós-morte (Start / Stop / Continue + autoavaliação de maturidade) |
 
 
@@ -22,7 +22,7 @@
 
 ### 1.2 Colaboração técnica
 
-- **Trabalho em par na integração da LLM e na bateria de diálogo.** O ciclo `system_prompt` → `test_dialogo` → correção (`bugfix/concerta-testedialogo`) passou pelas mãos de Evelyze, Pedro e Victor. Quem escreveu o prompt e quem escreveu o motor revisaram o trabalho um do outro, e isso encurtou a depuração do comportamento socrático.
+- **Trabalho em par na integração da LLM e na bateria de diálogo.** O ciclo `system_prompt` → `test_dialogo` → correção (`bugfix/concerta-testedialogo`) passou pelas mãos de Evelyze, Pedro e Victoria. Quem escreveu o prompt e quem escreveu o motor revisaram o trabalho um do outro, e isso encurtou a depuração do comportamento socrático.
 - **Comunicação ágil no chat.** O grupo da equipe resolveu dúvidas rápidas e desbloqueios no mesmo dia; discussões técnicas mais longas foram levadas para issues e MRs, onde ficaram documentadas.
 - **Fluxo de MR formalizado na Sprint 3.** Branch `master` protegida, pipeline verde obrigatório e ao menos 1 aprovação. Templates de MR e de Issue padronizaram o que precisa ser verificado antes do merge.
 

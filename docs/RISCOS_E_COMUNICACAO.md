@@ -156,7 +156,7 @@ O objetivo é garantir que:
 | Campo | Descrição |
 | :--- | :--- |
 | **Categoria** | Pedagógico |
-| **Dono** | Victor Gabriel Magione Soares |
+| **Dona** | Victoria Melissa |
 | **Probabilidade** | Baixa |
 | **Impacto** | Alto |
 | **Gatilho** | Alunos preferem resposta direta e feedback negativo no piloto |
@@ -210,7 +210,7 @@ O objetivo é garantir que:
 | R05 | Técnico/Pedagógico | Evelyze | Média | Alto | Monitorado |
 | R06 | Técnico/Segurança | Hugo | Baixa | Médio | Monitorado |
 | R07 | Escopo/Cronograma | Hugo | Média | Médio | Monitorado |
-| R08 | Pedagógico | Victor | Baixa | Alto | Monitorado |
+| R08 | Pedagógico | Victoria | Baixa | Alto | Monitorado |
 | R09 | Técnico/Processo | Hugo | Alta | Médio | Materializado / mitigado |
 | R10 | Processo/Colaboração | Hugo | Média | Médio | Materializado / mitigado |
 
@@ -240,7 +240,7 @@ O objetivo é garantir que:
 
 #### Ata 01 — 05/10/2026
 
-**Participantes:** Evelyze, Pedro, Hugo e Victor
+**Participantes:** Evelyze, Pedro, Hugo e Victoria
 
 **Pauta:**
 - Início do Módulo 2
@@ -256,13 +256,13 @@ O objetivo é garantir que:
 - Pedro: implementar `engine.py` até 19/10/2026
 - Evelyze: criar `SYSTEM_PROMPT.md` até 19/10/2026
 - Hugo: configurar Board do Módulo 2 até 19/10/2026
-- Victor: criar `CASOS_DE_TESTE_PROMPT.md` até 19/10/2026
+- Victoria: criar `CASOS_DE_TESTE_PROMPT.md` até 19/10/2026
 
 ---
 
 #### Ata 02 — 13/11/2026
 
-**Participantes:** Evelyze, Pedro, Hugo e Victor
+**Participantes:** Evelyze, Pedro, Hugo e Victoria
 
 **Pauta:**
 - Início do Módulo 3 (Sprint 3)
@@ -283,7 +283,7 @@ O objetivo é garantir que:
 - Hugo: entregar `docs/ARQUITETURA.md`, `docs/SPRINT_REVIEW_M3.md`, `CHANGELOG.md` e atualizar este documento até 15/11/2026
 - Pedro: entregar integração do bot Telegram (multi-turn, `/start`, `/help`, `/novo`) até 15/11/2026
 - Evelyze: entregar `src/tests/test_dialogo.py` e `docs/GUIA_USUARIO.md` até 15/11/2026
-- Victor: entregar `tests/test_prompts.py`, `docs/GUIA_USUARIO.md` e `docs/ARQUITETURA.md` 
+- Victoria: entregar `tests/test_prompts.py`, `docs/GUIA_USUARIO.md` e `docs/ARQUITETURA.md` 
 
 ---
 

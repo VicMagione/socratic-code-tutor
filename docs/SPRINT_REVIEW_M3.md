@@ -4,7 +4,7 @@
 | :- | :- |
 | Projeto | WokMentor — tutor socrático de programação (Telegram + Ollama) |
 | Período analisado | 16/10/2026 a 18/10/2026 (prazo da sprint: 19/10/2026) |
-| Equipe | Evelyze Pinheiro dos Reis (PO & Prompt), Pedro Cláudio Jácome (Backend & IA), Hugo Vicente (PM/Scrum Master & CI/CD), Victor Gabriel Magione Soares (PO & Prompt) |
+| Equipe | Evelyze Pinheiro dos Reis (PO & Prompt), Pedro Cláudio Jácome (Backend & IA), Hugo Vicente (PM/Scrum Master & CI/CD), Victoria Melissa (PO & Prompt) |
 
 ---
 
@@ -70,14 +70,14 @@ Merge Requests integrados na sprint:
 | :- | :- | :- | :- | :- |
 | !3 | `system_prompt` | Evelyze → Evelyze | 16/10 | `system_prompt.py` e documentação do prompt |
 | !5 | `test_dialogo` | Evelyze → Pedro | 17/10 | `system_prompt.py` + bateria `test_dialogo.py` |
-| !6 | `dev/engine` | Victor → Victor | 17/10 | engine, app do Telegram, integração com Ollama, testes unitários, spike de API |
+| !6 | `dev/engine` | Victoria → Victoria | 17/10 | engine, app do Telegram, integração com Ollama, testes unitários, spike de API |
 | !7 | `docs/riscos-comunicacao` | Hugo → Hugo | 17/10 | `RISCOS_E_COMUNICACAO.md` |
-| !9 | `dev/engine` | Victor → Victor | 17/10 | ajustes de README e testes com `gemma3:4b` |
-| !10 | `bugfix/concerta-testedialogo` | Pedro → Victor | 18/10 | correção do `test_dialogo.py`, execução da bateria e análise |
-| !11 | `docs/sprint-review-m3` | Evelyze → Victor | 14/11 | `ARQUITETURA.md`, `GUIA_USUARIO.md` e `SPRINT_REVIEW_M3.md` |
-| !12 | `bugfix/fila-por-aluno` | Victor → Victor | 14/11 | fila por aluno para não perder histórico em mensagens seguidas |
-| !13 | `bugfix/tratador-global-erros` | Victor → Victor | 14/11 | tratador global de erros no bot + `test_app.py` |
-| !14 | `bugfix/mensagem-nao-texto` | Victor → Victor | 14/11 | respostas para mensagens que não são texto e para edições |
+| !9 | `dev/engine` | Victoria → Victoria | 17/10 | ajustes de README e testes com `gemma3:4b` |
+| !10 | `bugfix/concerta-testedialogo` | Pedro → Victoria | 18/10 | correção do `test_dialogo.py`, execução da bateria e análise |
+| !11 | `docs/sprint-review-m3` | Evelyze → Victoria | 14/11 | `ARQUITETURA.md`, `GUIA_USUARIO.md` e `SPRINT_REVIEW_M3.md` |
+| !12 | `bugfix/fila-por-aluno` | Victoria → Victoria | 14/11 | fila por aluno para não perder histórico em mensagens seguidas |
+| !13 | `bugfix/tratador-global-erros` | Victoria → Victoria | 14/11 | tratador global de erros no bot + `test_app.py` |
+| !14 | `bugfix/mensagem-nao-texto` | Victoria → Victoria | 14/11 | respostas para mensagens que não são texto e para edições |
 | !15 | `feature/modulo-3-frente-2-lint` | Pedro → Evelyze | 14/11 | pipeline de CI/CD (testes + ruff), correções de lint e remoção do spike `api_spark` |
 | !16 | `docs/riscos-comunicacao` | Hugo → Evelyze | 15/11 | `RISCOS_E_COMUNICACAO.md` atualizado para o Módulo 3 |
 | !17 | `docs/riscos-comunicacao` | Hugo → Evelyze | 15/11 | `CHANGELOG.md` no formato *Keep a Changelog* (Adicionado, Alterado, Corrigido e Segurança) para os três módulos |

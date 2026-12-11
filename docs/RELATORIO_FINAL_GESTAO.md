@@ -99,7 +99,7 @@ A partir das evidências documentais, é possível extrair conclusões qualitati
 | Frente | Responsável principal | Evidência de esforço |
 | :--- | :--- | :--- |
 | Interface / Backend / IA | Pedro Jácome | Integração Ollama, bot multi-turn, tratamento de erros, testes |
-| Prompt / Pedagogia | Evelyze Pinheiro, Victor Magione | System Prompt, diretrizes, testes de diálogo, guia do usuário |
+| Prompt / Pedagogia | Evelyze Pinheiro, Victoria Melissa | System Prompt, diretrizes, testes de diálogo, guia do usuário |
 | Gestão / CI-CD / Docs | Hugo Vicente | Issues, milestones, pipeline, matriz de riscos, CHANGELOG, arquitetura |
 
 > **Risco R07 (sobrecarga)** foi monitorado: a Ata 02 registra a redistribuição de issues na Sprint Planning para equilibrar carga. A análise de participação do TP1 (M1) já sinalizava concentração de commits em alguns membros — o padrão se manteve e deve ser tratado como lição aprendida.
